@@ -1,0 +1,36 @@
+{
+  "updated_at": "2026-08-20T11:50:49+00:00",
+  "items": {
+    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|2e25351884ac": {
+      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|2e25351884ac",
+      "source": "TwitchDrops.app",
+      "title": "OWWC Groups 2026 Day 1 & 2",
+      "url": "https://www.twitch.tv/directory/category/overwatch-2",
+      "summary": "Active Campaigns OWWC Groups 2026 Day 1 &2 Link Account ↗ Blizzard · Aug 20 — in 2 days ⏱",
+      "fingerprint": "99af7ec564a2f65c611f97876d42c01d2b426581e7691df02db7e66dee29a4d5",
+      "official": true,
+      "detected_at": "2026-08-20T11:50:49+00:00",
+      "start": "August 20, 2026",
+      "end": "August 21, 2026",
+      "remaining": "",
+      "rewards": [
+        "OWWC Groups Busan 2026 Day Icon",
+        "Kimbap Spray",
+        "BP Tier Skip",
+        "OWWC Groups Busan 2026 Day",
+        "Esports Loot Box",
+        "Esports Loot Box"
+      ],
+      "source_refs": [
+        [
+          "TwitchDrops.app",
+          "https://twitchdrops.app/game/overwatch-2"
+        ],
+        [
+          "Overwatch Esports Rewards 页面",
+          "https://esports.overwatch.com/en-us/rewards"
+        ]
+      ]
+    }
+  }
+}
