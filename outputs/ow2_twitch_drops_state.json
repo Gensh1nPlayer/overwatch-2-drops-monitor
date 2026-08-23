@@ -1,34 +1,52 @@
 {
-  "updated_at": "2026-08-22T21:36:09+00:00",
+  "updated_at": "2026-08-23T02:00:21+00:00",
   "items": {
-    "TwitchDrops.app|https://twitchdrops.app/game/overwatch-2": {
-      "key": "TwitchDrops.app|https://twitchdrops.app/game/overwatch-2",
-      "source": "TwitchDrops.app",
-      "title": "OWWC Group Stage Viewership Incentives (8/22)",
-      "url": "https://twitchdrops.app/game/overwatch-2",
-      "summary": "Overwatch Twitch Drops — 6 Rewards Available ☰ twitch drops .app Ending Soonest Most Drops Newest A–Z Ending Today (11) ▾ The Quinfall 1 drop · in 2h 28m Overwatch 6 drops · in 3h 57m Apex Legends 2 drops · in 4h 28m Halo: The Master Chief Collection 1 drop · in 4h 28m Rocket League 3 drops · in 5h 58m Fortnite 1 drop · in 6h 28m PUBG: BATTLEGROUNDS 2 drops · in 17h 28m Ghosts of Tabor 5 drops · in 18h 27m Tom Clancy's The Division: Resurgence 4 drops · in 18h 28m Tanks Blitz 1 drop · in 22h 19m Caliber 6 drops · in 23h 28m All Games (77) ▾ GOALS 2 drops · tomorrow Mobile Dungeon 4 drops · tomorrow DOFUS Touch 1 drop · tomorrow Metin2 7 drops · tomorrow WARDOGS 7 drops · tomorrow Legion TD 2 6 drops · tomorrow Delta Force 4 drops · tomorrow Halo: Campaign Evolved 1 drop · tomorrow Blade & Soul NEO 5 drops · tomorrow Albion Online 2 drops · tomorrow War Thunder 3 drops · in 2 days Hunt Club On Stream 7 drops · in 2 days Black Desert 2 drops · in 2 days Out of the Park Baseball 27 3 drops · in 2 days World of Tanks 5 drops · in 2 days Ragnarok Online 4 drops · in 2 days Rise Online 2 drops · in 2 days Eternal Return 1 drop · in 2 days MARVEL Strike Force 2 drops · in 2 days FINAL FANTASY XIV ONLINE 1 drop · in 2 days World of Tanks Console 5 drops · in 3 days Marble Racing Manager 2 drops · in 3 days RavenQuest 3 drops · in 3 days Ravendawn 2 drops · in 3 days Splinterlands 1 drop · in 3 days Call of Duty: Modern Warfare 4 3 drops · in 3 days Mistfall Hunter 4 drops · in 3 days ROBLOX 2 drops · in 3 days Sonic Rumble Party 5 drops · in 3 days Sea of Thieves 7 drops · in 4 days NextWorld2 5 drops · in 4 days Battlefield 6 4 drops · in 4 days Rust 1 drop · in 4 days World of Tanks: HEAT 2 drops · in 4 days Grand Theft Auto V 4 drops · in 4 days UFL 3 drops · in 4 days World",
-      "fingerprint": "aecc647602911f449939691bb24029c9663f720506fb5c0d62fc7b758ce303a1",
+    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|f60bfb389ade": {
+      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|f60bfb389ade",
+      "source": "Overwatch Esports Rewards 页面",
+      "title": "OWWC Group Stage Viewership Incentives (8/23)",
+      "url": "https://esports.overwatch.com/en-us/rewards",
+      "summary": "OWWC Group Stage Viewership Incentives (8/23) Tune in to day 4 of the Overwatch World Cup Group Stage to earn the following Rewards: OWWC Groups Busan 2026 Night Icon Watch 1 Hour BP Tier Skip Watch 1.5 Hours Esports Loot Box Watch 2 Hours OWWC Groups Busan 2026 Night Name Card Watch 2.5 Hours Crane Game Mastery Spray Watch 3 Hours Busan Cow Weapon Charm Watch 4 Hours OWWC Groups Busan 2026 Spray Watch 4.5 Hours Esports Loot Box Watch 5 Hours FAQ ANY QUESTIONS? What are the dates of the Drops? Each drop campaign’s runtime is specified above in the respective Rewards Section. How long do I have to claim my drops? You must claim any drops earned within 24 hours from when the promotion ended. If not claimed within 24 hours, the drop will no longer be available. Do I need to claim each drop before I can start accumulating hours to get the next drop? Viewers are no longer required to claim each drop before they can earn progress to the next drop in the campaign. How do I link my Battle.net and Streaming Platform account? Sign into your Battle.net account at account.battle.net/connections and click the Connect link for an eligible streaming platform, then follow the instructions to sign-in and link your associated account to Battle.net. What devices can I use to earn and claim drops? You can earn and claim drops using your PC/Mac web browser or on an eligible streaming platform app for Android or iOS. Applications on game consoles, smart TVs, embedded players, and other TV apps do not support drops. Learn more . Do I need to watch the same channel the entire time to earn my drops? No, you can earn progress towards a drop by tuning into any eligible channel on the same streaming platform, for example; OW_Esports, PlayOverwatch. You can watch half an hour on one channel and the",
+      "fingerprint": "14378b4df79c6e5a65ff3831060fc108a4cdce67d23f6fb35734804f85a623a6",
       "official": true,
-      "detected_at": "2026-08-22T21:36:09+00:00",
-      "start": "August 22, 2026",
-      "end": "August 22, 2026",
+      "detected_at": "2026-08-23T02:00:17+00:00",
+      "start": "August 23, 2026",
+      "end": "August 23, 2026",
       "remaining": "",
       "rewards": [
-        "OWWC Groups Busan 2026 Sunset Icon",
+        "OWWC Groups Busan 2026 Night Icon",
         "BP Tier Skip",
         "Esports Loot Box",
-        "OWWC Groups Busan 2026 Sunset Name Card",
-        "Kimbap Break Spray",
+        "OWWC Groups Busan 2026 Night Name Card",
+        "Crane Game Mastery Spray",
+        "Busan Cow Weapon Charm",
+        "OWWC Groups Busan 2026 Spray",
         "Esports Loot Box"
       ],
       "source_refs": [
         [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ],
-        [
           "Overwatch Esports Rewards 页面",
           "https://esports.overwatch.com/en-us/rewards"
+        ]
+      ]
+    },
+    "TwitchDrops.app|https://twitchdrops.app/game/overwatch-2": {
+      "key": "TwitchDrops.app|https://twitchdrops.app/game/overwatch-2",
+      "source": "TwitchDrops.app",
+      "title": "Overwatch 2 public Drops page updated",
+      "url": "https://twitchdrops.app/game/overwatch-2",
+      "summary": "Overwatch Twitch Drops — Campaign History ☰ twitch drops .app Ending Soonest Most Drops Newest A–Z Ending Today (17) ▾ Apex Legends 2 drops · in 28m Halo: The Master Chief Collection 1 drop · in 28m Warframe 1 drop · in 1h 28m Rocket League 3 drops · in 1h 58m Fortnite 1 drop · in 2h 28m PUBG: BATTLEGROUNDS 2 drops · in 13h 28m Ghosts of Tabor 5 drops · in 14h 27m Tom Clancy's The Division: Resurgence 4 drops · in 14h 28m Tanks Blitz 1 drop · in 18h 19m Caliber 6 drops · in 19h 28m Mobile Dungeon 4 drops · in 20h 28m DOFUS Touch 1 drop · in 20h 28m Metin2 7 drops · in 20h 58m WARDOGS 7 drops · in 21h 58m Legion TD 2 6 drops · in 22h 28m Delta Force 4 drops · in 22h 28m The Quinfall 1 drop · in 22h 28m All Games (71) ▾ Halo: Campaign Evolved 1 drop · tomorrow Blade & Soul NEO 5 drops · tomorrow Albion Online 2 drops · tomorrow War Thunder 3 drops · tomorrow Hunt Club On Stream 7 drops · tomorrow Black Desert 2 drops · tomorrow Out of the Park Baseball 27 3 drops · tomorrow World of Tanks 4 drops · in 2 days Ragnarok Online 4 drops · in 2 days Rise Online 2 drops · in 2 days Eternal Return 1 drop · in 2 days MARVEL Strike Force 2 drops · in 2 days GOALS 2 drops · in 2 days FINAL FANTASY XIV ONLINE 1 drop · in 2 days World of Tanks Console 5 drops · in 2 days Marble Racing Manager 2 drops · in 2 days RavenQuest 3 drops · in 3 days Ravendawn 2 drops · in 3 days Splinterlands 1 drop · in 3 days Call of Duty: Modern Warfare 4 3 drops · in 3 days Mistfall Hunter 4 drops · in 3 days ROBLOX 2 drops · in 3 days Sonic Rumble Party 5 drops · in 3 days Sea of Thieves 7 drops · in 3 days NextWorld2 5 drops · in 3 days Battlefield 6 4 drops · in 3 days Rust 1 drop · in 4 days World of Tanks: HEAT 2 drops · in 4 days Grand Theft Auto V 4 drops · in 4 days UFL 3 drops · in 4 days World ",
+      "fingerprint": "322c7e8b668b168ed2f98ec01912eb7d1c8d8420d809aefc20371c9dcfe11907",
+      "official": false,
+      "detected_at": "2026-08-23T02:00:17+00:00",
+      "start": "",
+      "end": "",
+      "remaining": "",
+      "rewards": [],
+      "source_refs": [
+        [
+          "TwitchDrops.app",
+          "https://twitchdrops.app/game/overwatch-2"
         ]
       ]
     }
