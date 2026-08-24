@@ -33,6 +33,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verify monitor
+        run: |
+          python -m py_compile outputs/ow2_twitch_drops_monitor.py
+
       - name: Run Overwatch Drops monitor
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

@@ -17,7 +17,7 @@ import re
 import sys
 import time
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.error import HTTPError, URLError
@@ -31,6 +31,7 @@ DEFAULT_POLL_SECONDS = 10800
 MAX_DESCRIPTION = 1800
 MAX_TITLE = 240
 TWITCH_OVERWATCH_CATEGORY_URL = "https://www.twitch.tv/directory/category/overwatch-2"
+MONITOR_TIMEZONE = timezone(timedelta(hours=8))
 
 
 @dataclass(frozen=True)
@@ -101,6 +102,11 @@ OW_WORDS = ("overwatch", "overwatch 2", "ow2", "overwatch-2")
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def monitor_today():
+    """Return the calendar date used by the GMT+8 campaign schedule."""
+    return datetime.now(MONITOR_TIMEZONE).date()
 
 
 def load_env_file(path: Path) -> None:
@@ -273,7 +279,7 @@ def extract_schedule(value: str) -> tuple[str, str]:
         flags=re.I,
     )
     if range_match:
-        year = range_match.group(3) or str(datetime.now(timezone.utc).year)
+        year = range_match.group(3) or str(monitor_today().year)
         month_name = re.search(month, range_match.group(0), flags=re.I).group(0)
         return (
             f"{month_name} {range_match.group(1)}, {year}",
@@ -286,7 +292,7 @@ def extract_schedule(value: str) -> tuple[str, str]:
         flags=re.I,
     )
     if numeric_range:
-        year = str(datetime.now(timezone.utc).year)
+        year = str(monitor_today().year)
         month_name = datetime.strptime(numeric_range.group(1), "%m").strftime("%B")
         return (
             f"{month_name} {numeric_range.group(2)}, {year}",
@@ -295,7 +301,7 @@ def extract_schedule(value: str) -> tuple[str, str]:
 
     single_date = re.search(r"\(\s*(\d{1,2})/(\d{1,2})\s*\)", value)
     if single_date:
-        year = str(datetime.now(timezone.utc).year)
+        year = str(monitor_today().year)
         month_name = datetime.strptime(single_date.group(1), "%m").strftime("%B")
         date_value = f"{month_name} {single_date.group(2)}, {year}"
         return date_value, date_value
@@ -310,14 +316,16 @@ def extract_active_campaign_schedule(value: str) -> tuple[str, str, str]:
         r"Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|"
         r"Nov(?:ember)?|Dec(?:ember)?)"
     )
+    duration_component = r"\d+\s*(?:d(?:ays?)?|h(?:ours?)?|m(?:in(?:ute)?s?)?)\b"
+    duration = duration_component + r"(?:\s+" + duration_component + r")*"
     active_match = re.search(
-        month + r"\s+(\d{1,2})(?:,\s*(\d{4}))?\s*[—–-]\s*(in\s+\d+\s+\w+)",
+        month + r"\s+(\d{1,2})(?:,\s*(\d{4}))?\s*[—–-]\s*(in\s+" + duration + r")",
         text,
         flags=re.I,
     )
     if not active_match:
         return "", "", ""
-    year = active_match.group(2) or str(datetime.now(timezone.utc).year)
+    year = active_match.group(2) or str(monitor_today().year)
     month_name = re.search(month, active_match.group(0), flags=re.I).group(0)
     start = f"{month_name} {active_match.group(1)}, {year}"
     end = re.sub(r"\s+", " ", active_match.group(3)).strip()
@@ -348,8 +356,9 @@ def _collapse_repeated_reward_sequence(rewards: tuple[str, ...]) -> tuple[str, .
 def extract_reward_titles(value: str) -> tuple[str, ...]:
     """Extract reward names appearing immediately before Watch durations."""
     text = clean_text(value)
+    duration_component = r"\d+(?:\.\d+)?\s*(?:m|min|mins|h|hr|hrs|hour|hours)\b"
     watch_pattern = re.compile(
-        r"\bWatch\s+\d+(?:\.\d+)?\s*(?:m|min|mins|h|hr|hrs|hour|hours)\b",
+        r"\bWatch\s+" + duration_component + r"(?:\s+" + duration_component + r")*",
         flags=re.I,
     )
     matches = list(watch_pattern.finditer(text))
@@ -566,6 +575,8 @@ def parse_snapshot_html(source: Source, document: str) -> list[Item]:
     if not contains_drop_signal(text):
         return []
     if source.name == "TwitchDrops.app":
+        if re.search(r"\bNo\s+Active\s+(?:Twitch\s+)?Drops\b", text, flags=re.I):
+            return []
         active_items = parse_twitchdrops_active_campaign(source, text, document)
         if active_items:
             return active_items
@@ -638,7 +649,8 @@ def parse_twitch_campaigns_html(source: Source, document: str) -> list[Item]:
 
 def extract_campaign_title(text: str) -> str:
     patterns = (
-        r"\b(OWWC\s+Groups\s+2026\s+Day\s*1\s*&\s*2)\b",
+        r"\b(OWWC\s+2026\s+Groups\s+Day\s*\d+(?:\s*&\s*\d+)?)\b",
+        r"\b(OWWC\s+Groups\s+2026\s+Day\s*\d+(?:\s*&\s*\d+)?)\b",
         r"\b(OWWC\s+Group\s+Stage\s+Viewership\s+Incentives\s*\([^)]*\))",
     )
     for pattern in patterns:
@@ -773,7 +785,7 @@ def _calendar_date(value: str):
 
 def _is_current_campaign(item: Item) -> bool:
     """Keep active campaigns and discard dated future/past sections."""
-    today = datetime.now(timezone.utc).date()
+    today = monitor_today()
     start = _calendar_date(item.start)
     end = _calendar_date(item.end)
     if start and today < start:
@@ -781,6 +793,17 @@ def _is_current_campaign(item: Item) -> bool:
     if end and today > end:
         return False
     return True
+
+
+def _is_actionable_campaign(item: Item) -> bool:
+    """Reject generic page snapshots that do not describe a real campaign."""
+    if re.search(r"\b(?:page|public\s+Drops\s+page)\s+updated\b", item.title, flags=re.I):
+        return False
+    return bool(
+        extract_campaign_title(item.title)
+        and item.rewards
+        and (item.start or item.end or _is_direct_campaign(item))
+    )
 
 
 def _reward_keys(item: Item) -> set[str]:
@@ -843,6 +866,8 @@ def _synthesize_group(items: list[Item]) -> Item:
         (item.remaining for item in items if item.source == "TwitchDrops.app" and item.remaining),
         "",
     )
+    if not remaining and twitchdrops and re.match(r"^in\s+", twitchdrops.end, flags=re.I):
+        remaining = re.sub(r"^in\s+", "", twitchdrops.end, flags=re.I).strip()
     source_refs: list[tuple[str, str]] = []
     source_order = {source.name: index for index, source in enumerate(SOURCES)}
     for item in sorted(items, key=lambda value: source_order.get(value.source, len(SOURCES))):
@@ -892,7 +917,11 @@ def synthesize_items(items: list[Item]) -> list[Item]:
             groups[best[0]].append(item)
         else:
             groups.append([item])
-    return [merged for group in groups if _is_current_campaign(merged := _synthesize_group(group))]
+    return [
+        merged
+        for group in groups
+        if _is_current_campaign(merged := _synthesize_group(group)) and _is_actionable_campaign(merged)
+    ]
 
 
 def parse_source(source: Source, document: str) -> list[Item]:
@@ -918,6 +947,33 @@ def load_state(path: Path) -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as exc:
         print(f"[warn] 无法读取状态文件，将重新初始化：{exc}", file=sys.stderr)
         return {"items": {}}
+
+
+def notification_signature(item: Item | dict[str, Any]) -> str:
+    """Return only the campaign fields that should trigger an alert.
+
+    Countdown text, fetch timestamps, summaries, and source-page rendering are
+    intentionally excluded because they change naturally while the campaign
+    itself remains the same.
+    """
+    if isinstance(item, Item):
+        values: dict[str, Any] = asdict(item)
+    else:
+        values = item
+    rewards = values.get("rewards", ())
+    if not isinstance(rewards, (list, tuple)):
+        rewards = ()
+    return fingerprint(
+        "|".join(
+            [
+                str(values.get("title", "")),
+                str(values.get("url", "")),
+                str(values.get("start", "")),
+                str(values.get("end", "")),
+                *(str(reward) for reward in rewards),
+            ]
+        )
+    )
 
 
 def save_state(path: Path, items: dict[str, Item]) -> None:
@@ -1038,7 +1094,7 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
         if previous is None:
             if notify_existing:
                 changed.append(item)
-        elif previous.get("fingerprint") != item.fingerprint:
+        elif notification_signature(previous) != notification_signature(item):
             changed.append(item)
 
     sent_keys: set[str] = set()
