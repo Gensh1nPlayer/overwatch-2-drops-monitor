@@ -542,7 +542,7 @@ def parse_twitchdrops_active_campaign(source: Source, text: str, document: str) 
         return []
     active_text = text[active_match.start() :]
     metadata = re.split(r"\bChannels\b", active_text, maxsplit=1, flags=re.I)[0].strip()
-    title = extract_campaign_title(metadata)
+    title = extract_active_campaign_title(metadata)
     if not title:
         return []
 
@@ -568,6 +568,31 @@ def parse_twitchdrops_active_campaign(source: Source, text: str, document: str) 
             key_suffix=f"active-campaign:{title}",
         )
     ]
+
+
+def extract_active_campaign_title(text: str) -> str:
+    """Extract any campaign title from TwitchDrops.app's Active Campaigns card."""
+    active_match = re.search(r"\bActive\s+Campaigns\b", text, flags=re.I)
+    if not active_match:
+        return ""
+    candidate = text[active_match.end() :].strip(" :-–—")
+    known_title = extract_campaign_title(candidate)
+    if known_title:
+        return known_title
+    month = (
+        r"Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+        r"Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|"
+        r"Nov(?:ember)?|Dec(?:ember)?"
+    )
+    candidate = re.split(
+        r"\s+(?:(?:ENDING\s+TODAY|UPCOMING|EXPIRED)\b|Blizzard\b|Link\s+Account\b|(?:"
+        + month
+        + r")\s+\d{1,2}\b)",
+        candidate,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+    return display_text(candidate.strip(" :-–—"))
 
 
 def parse_snapshot_html(source: Source, document: str) -> list[Item]:
@@ -649,6 +674,7 @@ def parse_twitch_campaigns_html(source: Source, document: str) -> list[Item]:
 
 def extract_campaign_title(text: str) -> str:
     patterns = (
+        r"\b(CAH\s+Championship\s+Week\s*\d+)\b",
         r"\b(OWWC\s+2026\s+Groups\s+Day\s*\d+(?:\s*&\s*\d+)?)\b",
         r"\b(OWWC\s+Groups\s+2026\s+Day\s*\d+(?:\s*&\s*\d+)?)\b",
         r"\b(OWWC\s+Group\s+Stage\s+Viewership\s+Incentives\s*\([^)]*\))",
@@ -799,11 +825,8 @@ def _is_actionable_campaign(item: Item) -> bool:
     """Reject generic page snapshots that do not describe a real campaign."""
     if re.search(r"\b(?:page|public\s+Drops\s+page)\s+updated\b", item.title, flags=re.I):
         return False
-    return bool(
-        extract_campaign_title(item.title)
-        and item.rewards
-        and (item.start or item.end or _is_direct_campaign(item))
-    )
+    title = display_text(item.title)
+    return bool(title and item.rewards and (item.start or item.end or _is_direct_campaign(item)))
 
 
 def _reward_keys(item: Item) -> set[str]:
