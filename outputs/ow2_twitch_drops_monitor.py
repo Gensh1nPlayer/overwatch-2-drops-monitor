@@ -1091,6 +1091,7 @@ def collect_items() -> tuple[list[Item], list[str]]:
 def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notifications: int) -> int:
     collected, errors = collect_items()
     old_payload = load_state(state_path)
+    state_initialized = bool(old_payload.get("updated_at"))
     old_items = old_payload.get("items", {})
     if not isinstance(old_items, dict):
         old_items = {}
@@ -1115,7 +1116,10 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
     for item in collected:
         previous = old_items.get(item.key)
         if previous is None:
-            if notify_existing:
+            # Suppress existing campaigns only while creating the very first
+            # baseline. Once a state file has been initialized, a new key is a
+            # genuinely new campaign and must be announced.
+            if notify_existing or state_initialized:
                 changed.append(item)
         elif notification_signature(previous) != notification_signature(item):
             changed.append(item)
