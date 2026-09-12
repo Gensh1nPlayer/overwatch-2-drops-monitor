@@ -1,4 +1,35 @@
 {
-  "updated_at": "2026-09-12T04:33:29+00:00",
-  "items": {}
+  "updated_at": "2026-09-12T10:45:25+00:00",
+  "items": {
+    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|fba4e393c4a8": {
+      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|fba4e393c4a8",
+      "source": "TwitchDrops.app",
+      "title": "end",
+      "url": "https://www.twitch.tv/directory/category/overwatch-2",
+      "summary": "Active campaigns end September 13, 2026. How do I get Overwatch Twitch Drops? To earn Overwatch Twitch Drops: link your Twitch account to your Overwatch game account, watch an eligible stream for the required time, then claim your drops at twitch.tv/drops/inventory. Drops expire if unclaimed after the campaign ends. When do the Overwatch Twitch Drop campaigns end? The current Overwatch Twitch Drop campaigns end on September 13, 2026. Watch and claim before then — unclaimed drops expire with the campaign. Which",
+      "fingerprint": "d029a5518a18213c7185f8d42315ea28aa007bffbe6ba101813a84f270cd197d",
+      "official": false,
+      "detected_at": "2026-09-12T10:45:23+00:00",
+      "start": "",
+      "end": "September 13, 2026",
+      "remaining": "",
+      "rewards": [
+        "BlizzCon Day 1 Drop 1",
+        "BlizzCon Day 1 Drop 2",
+        "BlizzCon Day 1 Drop 3",
+        "BlizzCon Day 1 Drop 4",
+        "BlizzCon Day 1 Drop 5",
+        "BlizzCon Day 1 Drop 6",
+        "BlizzCon Day 1 Drop 7",
+        "BlizzCon Day 1 Drop 8",
+        "BlizzCon Day 1 Drop 9"
+      ],
+      "source_refs": [
+        [
+          "TwitchDrops.app",
+          "https://twitchdrops.app/game/overwatch-2"
+        ]
+      ]
+    }
+  }
 }
