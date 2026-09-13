@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-09-13T04:46:34+00:00",
+  "updated_at": "2026-09-13T11:50:47+00:00",
   "items": {
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|c386a2ec3d5d": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|c386a2ec3d5d",
       "source": "TwitchDrops.app",
       "title": "OW BlizzCon Day 1",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Active Campaigns OW BlizzCon Day 1 Ending Today Link Account ↗ Blizzard · Sep 12 — in 11h 56m ⏱",
-      "fingerprint": "d6aa71d937711156cc14e953b3f19c06a1d7db3011e73175ef2ed50f9f5a4926",
+      "summary": "Active Campaigns OW BlizzCon Day 1 Ending Today Link Account ↗ Blizzard · Sep 12 — in 4h 56m ⏱",
+      "fingerprint": "4203529a64af7ff070b7dd8c05245b1929c6a34fc8d5b802483ff1b154e7ad2c",
       "official": false,
-      "detected_at": "2026-09-13T04:46:29+00:00",
+      "detected_at": "2026-09-13T11:50:42+00:00",
       "start": "Sep 12, 2026",
-      "end": "in 11h 56m",
-      "remaining": "11h 56m",
+      "end": "in 4h 56m",
+      "remaining": "4h 56m",
       "rewards": [
         "BlizzCon Day 1 Drop 1",
         "BlizzCon Day 1 Drop 2",
