@@ -1,28 +1,28 @@
 {
-  "updated_at": "2026-09-13T16:16:04+00:00",
+  "updated_at": "2026-09-13T20:49:26+00:00",
   "items": {
-    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|c386a2ec3d5d": {
-      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|c386a2ec3d5d",
+    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|28796a445f63": {
+      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|28796a445f63",
       "source": "TwitchDrops.app",
-      "title": "OW BlizzCon Day 1",
+      "title": "OW BlizzCon Day 2",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Active Campaigns OW BlizzCon Day 1 Ending Today Link Account ↗ Blizzard · Sep 12 — in 26m ⏱",
-      "fingerprint": "81cbf37f7c763f4ac4411def799c0a2f72ff5da7f349b16dde722b8e3ef61953",
+      "summary": "Active Campaigns OW BlizzCon Day 2 Ending Today Link Account ↗ Blizzard · Sep 13 — in 19h 56m ⏱",
+      "fingerprint": "919909403afd9a5a171294fe1c577531cabf639fb7e3602c65749291ca1669f9",
       "official": false,
-      "detected_at": "2026-09-13T16:16:02+00:00",
-      "start": "Sep 12, 2026",
-      "end": "in 26m",
-      "remaining": "26m",
+      "detected_at": "2026-09-13T20:49:25+00:00",
+      "start": "Sep 13, 2026",
+      "end": "in 19h 56m",
+      "remaining": "19h 56m",
       "rewards": [
-        "BlizzCon Day 1 Drop 1",
-        "BlizzCon Day 1 Drop 2",
-        "BlizzCon Day 1 Drop 3",
-        "BlizzCon Day 1 Drop 4",
-        "BlizzCon Day 1 Drop 5",
-        "BlizzCon Day 1 Drop 6",
-        "BlizzCon Day 1 Drop 7",
-        "BlizzCon Day 1 Drop 8",
-        "BlizzCon Day 1 Drop 9"
+        "BlizzCon Day 2 Drop 1",
+        "BlizzCon Day 2 Drop 2",
+        "BlizzCon Day 2 Drop 3",
+        "BlizzCon Day 2 Drop 4",
+        "BlizzCon Day 2 Drop 5",
+        "BlizzCon Day 2 Drop 6",
+        "BlizzCon Day 2 Drop 7",
+        "BlizzCon Day 2 Drop 8",
+        "BlizzCon Day 2 Drop 9"
       ],
       "source_refs": [
         [
