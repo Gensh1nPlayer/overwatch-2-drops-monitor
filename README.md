@@ -12,7 +12,7 @@ Monitors public Overwatch 2 Twitch Drops and sends English alerts through a Disc
 - `Twitch Drops Campaigns` 仅用于辅助校验。 / `Twitch Drops Campaigns` is used for validation only.
 - 不同日期的官方 Rewards 分段分别处理，不会粘合。 / Official Rewards sections with different dates stay separate.
 - 官方页面真实重复奖励显示为 `x2`；不同来源不会重复相加。 / Real duplicate rewards show as `x2`; the same reward is never added across sources.
-- 倒计时或普通页面更新不会触发重复通知；`No Active Drops` 不会发送。 / Countdown-only or generic page changes do not trigger alerts; `No Active Drops` sends nothing.
+- 动态 `Time left`/`Ends: in ...` 倒计时不会触发重复通知；固定日期、奖励或活动信息变化仍会提醒。 / Dynamic `Time left`/`Ends: in ...` countdowns do not trigger duplicate alerts; fixed dates, rewards, and campaign changes still do.
 
 ## Sources / 来源
 

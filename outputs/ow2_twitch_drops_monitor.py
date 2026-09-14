@@ -972,6 +972,18 @@ def load_state(path: Path) -> dict[str, Any]:
         return {"items": {}}
 
 
+def stable_schedule_value(value: Any) -> str:
+    """Exclude live countdown text while preserving fixed schedule values."""
+    text = re.sub(r"\s+", " ", str(value or "")).strip()
+    duration_component = r"\d+\s*(?:d(?:ays?)?|h(?:ours?)?|m(?:in(?:ute)?s?)?)\b"
+    duration = duration_component + r"(?:\s+" + duration_component + r")*"
+    if re.fullmatch(r"in\s+" + duration, text, flags=re.I):
+        return ""
+    if re.fullmatch(duration + r"\s+left", text, flags=re.I):
+        return ""
+    return text
+
+
 def notification_signature(item: Item | dict[str, Any]) -> str:
     """Return only the campaign fields that should trigger an alert.
 
@@ -992,7 +1004,7 @@ def notification_signature(item: Item | dict[str, Any]) -> str:
                 str(values.get("title", "")),
                 str(values.get("url", "")),
                 str(values.get("start", "")),
-                str(values.get("end", "")),
+                stable_schedule_value(values.get("end", "")),
                 *(str(reward) for reward in rewards),
             ]
         )

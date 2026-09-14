@@ -36,6 +36,7 @@ jobs:
       - name: Verify monitor
         run: |
           python -m py_compile outputs/ow2_twitch_drops_monitor.py
+          python -m unittest discover -s tests -v
 
       - name: Run Overwatch Drops monitor
         env:
