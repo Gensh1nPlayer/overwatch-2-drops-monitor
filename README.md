@@ -5,7 +5,7 @@ Monitors public Overwatch 2 Twitch Drops and sends English alerts through a Disc
 
 ## Rules / 规则
 
-- 每 3 小时检查一次。 / Checks every 3 hours.
+- 每 90 分钟检查一次。 / Checks every 90 minutes.
 - 只发布当前正在运行的活动；过滤未来活动和已结束活动。 / Publishes active campaigns only; future and ended campaigns are ignored.
 - 标题和活动链接优先使用 `TwitchDrops.app`。 / Campaign title and link come primarily from `TwitchDrops.app`.
 - Drops 内容和起止时间优先使用 `Overwatch Esports Rewards`。 / Reward names and dates come primarily from `Overwatch Esports Rewards`.

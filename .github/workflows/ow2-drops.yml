@@ -2,8 +2,9 @@ name: Overwatch 2 Twitch Drops Monitor
 
 on:
   schedule:
-    # Every 3 hours at minute 17 UTC
-    - cron: "17 */3 * * *"
+    # Every 90 minutes, staggered away from the top of the hour (UTC)
+    - cron: "17 0-23/3 * * *"
+    - cron: "47 1-23/3 * * *"
 
   workflow_dispatch:
     inputs:
