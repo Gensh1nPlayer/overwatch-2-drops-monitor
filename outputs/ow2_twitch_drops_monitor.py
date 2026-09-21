@@ -225,15 +225,16 @@ def item_for(
     key = f"{source.name}|{canonical_url}"
     if key_suffix:
         key += f"|{fingerprint(key_suffix)[:12]}"
-    start, end = extract_schedule(content_for_hash + " " + summary)
+    source_text = content_for_hash if content_for_hash == summary else content_for_hash + " " + summary
+    start, end = extract_schedule(source_text)
     active_start, active_end, remaining = extract_active_campaign_schedule(
-        content_for_hash + " " + summary
+        source_text
     )
     if active_start:
         start = active_start
     if active_end:
         end = active_end
-    rewards = extract_reward_titles(content_for_hash + " " + summary)
+    rewards = extract_reward_titles(source_text)
     return Item(
         key=key,
         source=source.name,
@@ -293,10 +294,14 @@ def extract_schedule(value: str) -> tuple[str, str]:
     )
     if numeric_range:
         year = str(monitor_today().year)
-        month_name = datetime.strptime(numeric_range.group(1), "%m").strftime("%B")
+        start_month = int(numeric_range.group(1))
+        end_month = int(numeric_range.group(3))
+        start_date = datetime(int(year), start_month, int(numeric_range.group(2)))
+        end_year = int(year) + (end_month < start_month)
+        end_date = datetime(end_year, end_month, int(numeric_range.group(4)))
         return (
-            f"{month_name} {numeric_range.group(2)}, {year}",
-            f"{month_name} {numeric_range.group(4)}, {year}",
+            f"{start_date:%B} {start_date.day}, {start_date.year}",
+            f"{end_date:%B} {end_date.day}, {end_date.year}",
         )
 
     single_date = re.search(r"\(\s*(\d{1,2})/(\d{1,2})\s*\)", value)
@@ -510,7 +515,9 @@ def current_future_document(document: str) -> str:
 def parse_reward_sections(source: Source, text: str) -> list[Item]:
     """Split official Rewards pages into separate dated campaign sections."""
     heading_pattern = re.compile(
-        r"\bOWWC\s+GROUP\s+STAGE\s+VIEWERSHIP\s+INCENTIVES\s*\([^)]*\)",
+        r"\b(?:OWWC\s+GROUP\s+STAGE\s+VIEWERSHIP\s+INCENTIVES\s*\([^)]*\)"
+        r"|(?:20\d{2}\s+)?OWCS\b.{0,100}?\bRewards\s*\(\s*"
+        r"\d{1,2}/\d{1,2}\s*[-–—]\s*\d{1,2}/\d{1,2}\s*\))",
         flags=re.I,
     )
     headings = list(heading_pattern.finditer(text))
@@ -520,6 +527,9 @@ def parse_reward_sections(source: Source, text: str) -> list[Item]:
     items: list[Item] = []
     for index, heading in enumerate(headings):
         section_end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
+        faq = re.search(r"\bFAQ\b", text[heading.end() : section_end], flags=re.I)
+        if faq:
+            section_end = heading.end() + faq.start()
         section = text[heading.start() : section_end].strip()
         title = extract_campaign_title(section) or re.sub(r"\s+", " ", heading.group(0)).strip()
         items.append(
@@ -624,8 +634,7 @@ def parse_snapshot_html(source: Source, document: str) -> list[Item]:
             return campaign_items
     if source.name == "Overwatch Esports Rewards 页面":
         section_items = parse_reward_sections(source, text)
-        if section_items:
-            return section_items
+        return section_items
     # Keep the message useful without sending the whole page to Discord.
     normalized = normalize(text)
     positions = [normalized.find(word) for word in DROP_WORDS if normalized.find(word) >= 0]

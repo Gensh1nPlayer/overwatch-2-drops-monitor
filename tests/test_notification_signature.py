@@ -56,6 +56,30 @@ class NotificationSignatureTests(unittest.TestCase):
             monitor.notification_signature(new),
         )
 
+    def test_cross_month_official_schedule(self) -> None:
+        self.assertEqual(
+            monitor.extract_schedule("2026 OWCS Asia Stage 3 Kickoff Rewards (9/21 - 10/9)"),
+            ("September 21, 2026", "October 9, 2026"),
+        )
+
+    def test_official_rewards_are_limited_to_dated_section(self) -> None:
+        page = (
+            "VIEWERSHIP INCENTIVES "
+            "2026 OWCS Asia Stage 3 Kickoff Rewards (9/21 - 10/9) "
+            "Sun Tea Icon Watch 1 Hour Refreshing Spray Watch 2 Hours "
+            "Summer Sandcastle Spray Watch 4 Hours Protein Drink Icon Watch 6 Hours "
+            "Talon Strong Spray Watch 8 Hours Esports Loot Box Watch 10 Hours "
+            "FAQ Sun Tea Icon Watch 1 Hour NEWS 09/09/2026"
+        )
+        items = monitor.parse_reward_sections(monitor.SOURCES[1], page)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0].start, "September 21, 2026")
+        self.assertEqual(items[0].end, "October 9, 2026")
+        self.assertEqual(items[0].rewards, (
+            "Sun Tea Icon", "Refreshing Spray", "Summer Sandcastle Spray",
+            "Protein Drink Icon", "Talon Strong Spray", "Esports Loot Box",
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
