@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-09-22T17:46:09+00:00",
+  "updated_at": "2026-09-22T21:25:19+00:00",
   "items": {
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|55ad0a5166e3": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|55ad0a5166e3",
       "source": "TwitchDrops.app",
       "title": "OWCS Stage 3 Asia Kickoff",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Active Campaigns OWCS Stage 3 Asia Kickoff Link Account ↗ Blizzard · Sep 21 — in 18 days ⏱",
-      "fingerprint": "af16c584cf75aae45c0c2bff21b09f73e7a770cc4c85106b772ce7793cd6b87e",
+      "summary": "Active Campaigns OWCS Stage 3 Asia Kickoff Link Account ↗ Blizzard · Sep 21 — in 17 days ⏱",
+      "fingerprint": "22267a90378a68d717aec601f8daff562ff92ea9b40742983951c66bae526b5d",
       "official": true,
-      "detected_at": "2026-09-22T17:46:08+00:00",
+      "detected_at": "2026-09-22T21:25:19+00:00",
       "start": "September 21, 2026",
       "end": "October 9, 2026",
-      "remaining": "18 days",
+      "remaining": "17 days",
       "rewards": [
         "Sun Tea Icon",
         "Refreshing Spray",
