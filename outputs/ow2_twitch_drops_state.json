@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-10-01T17:08:53+00:00",
+  "updated_at": "2026-10-01T18:27:44+00:00",
   "items": {
-    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|55ad0a5166e3": {
-      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|55ad0a5166e3",
+    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|704aabd741b9": {
+      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|704aabd741b9",
       "source": "TwitchDrops.app",
-      "title": "OWCS Stage 3 Asia Kickoff",
+      "title": "Reign of Talon S4: Drives",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Active Campaigns OWCS Stage 3 Asia Kickoff Link Account ↗ Blizzard · Sep 21 – Oct 10 ⏱",
-      "fingerprint": "f512f8ba7b4580ac71be7d6824f8eeee9ddaddb2595610c2e7f1e85e89b85fdc",
+      "summary": "Active Campaigns Reign of Talon S4: Drives Link Account ↗ Blizzard · Oct 1 – Oct 6 ⏱",
+      "fingerprint": "208740cb8a9f472be9c398ed7f51c4711e250e0770ab5be2ba95d2753cd632ce",
       "official": true,
-      "detected_at": "2026-10-01T17:08:52+00:00",
+      "detected_at": "2026-10-01T18:27:37+00:00",
       "start": "September 21, 2026",
       "end": "October 9, 2026",
       "remaining": "",
