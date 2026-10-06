@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-10-06T16:56:47+00:00",
+  "updated_at": "2026-10-06T22:41:28+00:00",
   "items": {
-    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|55ad0a5166e3": {
-      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|55ad0a5166e3",
-      "source": "TwitchDrops.app",
-      "title": "OWCS Stage 3 Asia Kickoff",
-      "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Active Campaigns OWCS Stage 3 Asia Kickoff Link Account ↗ Blizzard · Sep 21 – Oct 10 ⏱",
-      "fingerprint": "f512f8ba7b4580ac71be7d6824f8eeee9ddaddb2595610c2e7f1e85e89b85fdc",
+    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|cab984f27d71": {
+      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|cab984f27d71",
+      "source": "Overwatch Esports Rewards 页面",
+      "title": "2026 OWCS Asia Stage 3 Kickoff Rewards (9/21 - 10/9)",
+      "url": "https://esports.overwatch.com/en-us/rewards",
+      "summary": "2026 OWCS Asia Stage 3 Kickoff Rewards (9/21 - 10/9) Tune in to the Asia Stage 3 Kickoff to earn the following Rewards: Sun Tea Icon Watch 1 Hour Refreshing Spray Watch 2 Hours Summer Sandcastle Spray Watch 4 Hours Protein Drink Icon Watch 6 Hours Talon Strong Spray Watch 8 Hours Esports Loot Box Watch 10 Hours",
+      "fingerprint": "4f7c38072d02cc9196af84e428359dbc67aee344b1b12e08bb02d6bdd2d9132d",
       "official": true,
-      "detected_at": "2026-10-06T16:56:46+00:00",
+      "detected_at": "2026-10-06T22:41:19+00:00",
       "start": "September 21, 2026",
       "end": "October 9, 2026",
       "remaining": "",
@@ -22,10 +22,6 @@
         "Esports Loot Box"
       ],
       "source_refs": [
-        [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ],
         [
           "Overwatch Esports Rewards 页面",
           "https://esports.overwatch.com/en-us/rewards"
