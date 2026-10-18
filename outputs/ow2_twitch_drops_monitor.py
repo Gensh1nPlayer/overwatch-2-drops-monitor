@@ -16,8 +16,9 @@ import os
 import re
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.error import HTTPError, URLError
@@ -545,8 +546,142 @@ def parse_reward_sections(source: Source, text: str) -> list[Item]:
     return items
 
 
+@dataclass
+class _PageNode:
+    tag: str
+    attrs: dict[str, str]
+    children: list[Any] = field(default_factory=list)
+
+    def walk(self):
+        yield self
+        for child in self.children:
+            if isinstance(child, _PageNode):
+                yield from child.walk()
+
+    def text(self) -> str:
+        if self.tag in {"script", "style"}:
+            return ""
+        return display_text(" ".join(
+            child.text() if isinstance(child, _PageNode) else child for child in self.children
+        ))
+
+    def has_class(self, name: str) -> bool:
+        return name in self.attrs.get("class", "").split()
+
+    def by_class(self, name: str):
+        return [node for node in self.walk() if node.has_class(name)]
+
+    def class_text(self, name: str) -> str:
+        return next((node.text() for node in self.by_class(name)), "")
+
+
+class _PageParser(HTMLParser):
+    """Small HTML tree retaining card ownership and Viewer/Streamer boundaries."""
+    VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _PageNode("root", {})
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = _PageNode(tag, {key: value or "" for key, value in attrs})
+        self.stack[-1].children.append(node)
+        if tag not in self.VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID_TAGS:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, 0, -1):
+            if self.stack[index].tag == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+def _banner_schedule(banner: _PageNode) -> tuple[str, str, str]:
+    dates = banner.class_text("cb-dates")
+    # Current pages spell out both month names, including same-month ranges.
+    match = re.fullmatch(
+        r"([A-Za-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?\s*[–—-]\s*"
+        r"([A-Za-z]+)\s+(\d{1,2})(?:,\s*(\d{4}))?", dates
+    )
+    if match:
+        start_month = datetime.strptime(match[1][:3], "%b").month
+        end_month = datetime.strptime(match[4][:3], "%b").month
+        year = int(match[3] or monitor_today().year)
+        end_year = int(match[6] or year + (end_month < start_month))
+        start = datetime(year, start_month, int(match[2]))
+        end = datetime(end_year, end_month, int(match[5]))
+        return f"{start:%B} {start.day}, {start.year}", f"{end:%B} {end.day}, {end.year}", ""
+    start, end, remaining = extract_active_campaign_schedule(dates)
+    if not start:
+        start, end = extract_schedule(dates)
+    return start, end, remaining
+
+
+def _parse_campaign_cards(source: Source, document: str) -> list[Item] | None:
+    parser = _PageParser()
+    parser.feed(document)
+    viewer = next((node for node in parser.root.walk() if node.attrs.get("id") == "tab-viewer"), parser.root)
+    nodes = list(viewer.walk())
+    active = next((node for node in nodes if node.has_class("section") and any(
+        child.tag == "h2" and normalize(child.text()) == "active campaigns" for child in node.walk()
+    )), None)
+    if active is None:
+        return None  # Legacy pages without structured campaign cards.
+    banners = active.by_class("campaign-banner")
+    if not banners:
+        raise ValueError("Active Campaigns section has no campaign cards")
+    # Historical grids and Streamer rewards never contribute to Viewer campaigns.
+    cards = [node for node in nodes[:next(i for i, node in enumerate(nodes) if node is active)]
+             if node.has_class("drop-card")]
+    by_campaign: dict[str, list[str]] = {}
+    for card in cards:
+        owner = card.class_text("drop-campaign")
+        if not owner and len(banners) == 1:
+            owner = banners[0].class_text("cb-name")
+        reward = card.class_text("drop-name")
+        if owner and reward:
+            by_campaign.setdefault(normalize(owner), []).append(display_text(reward))
+
+    items: list[Item] = []
+    for banner in banners:
+        title = display_text(banner.class_text("cb-name"))
+        if re.search(r"\b(?:expired|upcoming)\b", banner.class_text("cb-badge"), flags=re.I):
+            continue
+        rewards = by_campaign.get(normalize(title), [])
+        if not title or not rewards:
+            raise ValueError("Campaign card is missing its title or matching Viewer rewards")
+        start, end, remaining = _banner_schedule(banner)
+        timer = next(iter(banner.by_class("cb-timer")), None)
+        if timer and timer.attrs.get("data-end-ts"):
+            end_at = datetime.fromtimestamp(int(timer.attrs["data-end-ts"]) / 1000, timezone.utc)
+            minutes_left = int((end_at - datetime.now(timezone.utc)).total_seconds() / 60)
+            if minutes_left < 0:
+                continue
+            days, rest = divmod(minutes_left, 1440)
+            hours, minutes = divmod(rest, 60)
+            remaining = " ".join(value for value in (
+                f"{days}d" if days else "", f"{hours}h" if hours else "", f"{minutes}m"
+            ) if value)
+        url = next((absolute_url(source.url, node.attrs["href"]) for node in banner.walk()
+                    if node.tag == "a" and "/drops/campaigns" in node.attrs.get("href", "")
+                    and "dropid=" in node.attrs["href"].lower()), TWITCH_OVERWATCH_CATEGORY_URL)
+        item = item_for(source, title, url, banner.text(), banner.text(), key_suffix=f"active-campaign:{title}")
+        items.append(replace(item, start=start, end=end, remaining=remaining,
+                             rewards=_collapse_repeated_reward_sequence(tuple(rewards))))
+    return items
+
+
 def parse_twitchdrops_active_campaign(source: Source, text: str, document: str) -> list[Item]:
-    """Read the TwitchDrops.app title/link and its public Viewer reward list."""
+    """Compatibility parser for older, single-campaign text-only pages."""
     active_match = re.search(r"\bActive\s+Campaigns\b", text, flags=re.I)
     if not active_match:
         return []
@@ -610,6 +745,9 @@ def parse_snapshot_html(source: Source, document: str) -> list[Item]:
     if not contains_drop_signal(text):
         return []
     if source.name == "TwitchDrops.app":
+        structured = _parse_campaign_cards(source, document)
+        if structured is not None:
+            return structured
         if re.search(r"\bNo\s+Active\s+(?:Twitch\s+)?Drops\b", text, flags=re.I):
             return []
         active_items = parse_twitchdrops_active_campaign(source, text, document)
@@ -848,6 +986,17 @@ def _group_match_score(group: list[Item], item: Item) -> int:
     if any(existing.source == item.source for existing in group):
         return -1
 
+    item_rewards = _reward_keys(item)
+    group_rewards = set().union(*(_reward_keys(existing) for existing in group))
+    overlap = item_rewards & group_rewards
+    if item_rewards and group_rewards and not overlap:
+        return -1
+    start, end = _calendar_date(item.start), _calendar_date(item.end)
+    for existing in group:
+        other_start, other_end = _calendar_date(existing.start), _calendar_date(existing.end)
+        if (end and other_start and end < other_start) or (start and other_end and start > other_end):
+            return -1
+
     title_key = _campaign_title_key(item)
     group_titles = {_campaign_title_key(existing) for existing in group} - {""}
     if title_key and title_key in group_titles:
@@ -866,9 +1015,8 @@ def _group_match_score(group: list[Item], item: Item) -> int:
     # overlap as a weak fallback in that case. The one-source-per-group rule
     # above keeps other dated sections separate even when they share a Battle
     # Pass or Loot Box.
-    item_rewards = _reward_keys(item)
-    group_rewards = set().union(*(_reward_keys(existing) for existing in group))
-    if item_rewards & group_rewards:
+    # One common Loot Box/BP card is not enough to identify an event.
+    if len(overlap) >= 2 and len(overlap) / min(len(item_rewards), len(group_rewards)) >= 0.5:
         return 40
     return 0
 
@@ -880,9 +1028,9 @@ def _synthesize_group(items: list[Item]) -> Item:
     canonical = twitchdrops or direct[0] if twitchdrops or direct else next(
         (item for item in items if extract_campaign_title(item.title)), items[0]
     )
-    title = (
-        extract_campaign_title(twitchdrops.title) if twitchdrops else ""
-    ) or extract_campaign_title(" ".join(item.title for item in items)) or canonical.title
+    title = (twitchdrops.title if twitchdrops else "") or extract_campaign_title(
+        " ".join(item.title for item in items)
+    ) or canonical.title
     title = display_text(title)
     priority_items = sorted(
         items,
@@ -911,7 +1059,7 @@ def _synthesize_group(items: list[Item]) -> Item:
         "|".join([title, canonical.url, start, end, remaining, *rewards, *(url for _, url in source_refs)])
     )
     return Item(
-        key=canonical.key,
+        key=official.key if official else canonical.key,
         source=canonical.source,
         title=title,
         url=canonical.url,
@@ -1020,6 +1168,20 @@ def notification_signature(item: Item | dict[str, Any]) -> str:
     )
 
 
+def _same_campaign_after_source_change(previous: dict[str, Any], item: Item) -> bool:
+    """Migrate display-source changes without re-alerting an identical event."""
+    if previous.get("source") == item.source:
+        return False
+    old_refs = {tuple(ref) for ref in previous.get("source_refs", ())}
+    if not old_refs.intersection(item.source_refs):
+        return False
+    old_start, old_end = _calendar_date(previous.get("start", "")), _calendar_date(previous.get("end", ""))
+    if not old_start or not old_end:
+        return False
+    return (old_start == _calendar_date(item.start) and old_end == _calendar_date(item.end)
+            and Counter(map(reward_key, previous.get("rewards", ()))) == Counter(map(reward_key, item.rewards)))
+
+
 def save_state(path: Path, items: dict[str, Item]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"updated_at": utc_now(), "items": {key: asdict(item) for key, item in items.items()}}
@@ -1101,8 +1263,9 @@ def collect_items() -> tuple[list[Item], list[str]]:
     for source in SOURCES:
         try:
             document = fetch(source.url)
-            items.extend(parse_source(source, document))
-            print(f"[ok] {source.name}: 已检查")
+            parsed = parse_source(source, document)
+            items.extend(parsed)
+            print(f"[ok] {source.name}: 已检查，解析 {len(parsed)} 条活动")
         except (HTTPError, URLError, TimeoutError, ValueError, OSError) as exc:
             errors.append(f"{source.name}: {exc}")
             print(f"[warn] {source.name}: {exc}", file=sys.stderr)
@@ -1142,7 +1305,8 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
             # genuinely new campaign and must be announced.
             if notify_existing or state_initialized:
                 changed.append(item)
-        elif notification_signature(previous) != notification_signature(item):
+        elif (notification_signature(previous) != notification_signature(item)
+              and not _same_campaign_after_source_change(previous, item)):
             changed.append(item)
 
     sent_keys: set[str] = set()

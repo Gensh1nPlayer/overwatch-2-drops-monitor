@@ -1,7 +1,9 @@
 import importlib.util
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 
 MODULE_PATH = Path(__file__).parents[1] / "outputs" / "ow2_twitch_drops_monitor.py"
@@ -13,6 +15,11 @@ SPEC.loader.exec_module(monitor)
 
 
 class NotificationSignatureTests(unittest.TestCase):
+    def setUp(self):
+        clock = patch.object(monitor, 'monitor_today', return_value=date(2026, 10, 18))
+        clock.start()
+        self.addCleanup(clock.stop)
+
     def campaign(self, *, end: str, remaining: str = "") -> dict:
         return {
             "title": "OW BlizzCon Day 2",
