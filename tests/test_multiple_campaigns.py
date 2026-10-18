@@ -1,6 +1,8 @@
 import json
+import io
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from dataclasses import asdict, replace
 from datetime import date
 from pathlib import Path
@@ -107,7 +109,7 @@ class MultipleCampaignTests(unittest.TestCase):
             state = Path(directory) / 'state.json'
             monitor.save_state(state, {old.key: old})
             with patch.object(monitor, 'collect_items', return_value=(items, [])), \
-                 patch.object(monitor, 'post_discord') as send:
+                 patch.object(monitor, 'post_discord') as send, redirect_stdout(io.StringIO()):
                 monitor.run_once(state, False, False, 5)
                 self.assertEqual([c.args[0].title for c in send.call_args_list], ['Reign of Talon S5 Launch'])
                 self.assertEqual(len(json.loads(state.read_text(encoding='utf-8'))['items']), 2)
