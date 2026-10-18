@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-10-18T04:43:33+00:00",
+  "updated_at": "2026-10-18T05:58:25+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe",
-      "source": "Overwatch Esports Rewards 页面",
-      "title": "2026 OWCS Stage 3 Regular Season Rewards (10/10 - 10/25)",
-      "url": "https://esports.overwatch.com/en-us/rewards",
-      "summary": "2026 OWCS Stage 3 Regular Season Rewards (10/10 - 10/25) Tune in to the Stage 3 Regular Season to earn the following Rewards: Prost Spray Watch 1 Hour Purrfect Afternoon Spray Watch 2 Hours Skål Spray Watch 3 Hours Banana Cat Spray Watch 4 Hours Autumn Vibes Name Card Watch 6 Hours Banana Cat Icon Watch 8 Hours Esports Loot Box Watch 10 Hours",
-      "fingerprint": "3e1d3a0b02eb1c2f2e027ae5c7ec616cc71f4e991db47db24c759fe1793ca342",
+      "source": "TwitchDrops.app",
+      "title": "OWCS Stage 3 Season",
+      "url": "https://www.twitch.tv/directory/category/overwatch-2",
+      "summary": "OWCS Stage 3 Season Link Account ↗ Blizzard · Oct 10 – Oct 26 ⏱ Channels: ow_esports, OW_ESPORTS_JP Celebrate the OWCS Stage 3 Regular Season with special viewer rewards! Watch 1 hour to get the Prost Spray, 2 hours to get the Purrfect Afternoon Spray, 3 hours to get the Skål Spray, 4 hours to get the Banana Cat Spray, 6 hours to get the Autumn Vibes Name Card, 8 hours to get the Banana Cat Icon, and 10 hours to get an Esports Loot Box",
+      "fingerprint": "27b7d2af4d2fa0997906b59633fc58951d6a9ac67b378108f92752d93e73aee8",
       "official": true,
-      "detected_at": "2026-10-18T04:43:32+00:00",
+      "detected_at": "2026-10-18T05:58:22+00:00",
       "start": "October 10, 2026",
       "end": "October 25, 2026",
-      "remaining": "",
+      "remaining": "7d 22h 1m",
       "rewards": [
         "Prost Spray",
         "Purrfect Afternoon Spray",
@@ -24,8 +24,39 @@
       ],
       "source_refs": [
         [
+          "TwitchDrops.app",
+          "https://twitchdrops.app/game/overwatch-2"
+        ],
+        [
           "Overwatch Esports Rewards 页面",
           "https://esports.overwatch.com/en-us/rewards"
+        ]
+      ]
+    },
+    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd": {
+      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd",
+      "source": "TwitchDrops.app",
+      "title": "Reign of Talon S5 Launch",
+      "url": "https://www.twitch.tv/directory/category/overwatch-2",
+      "summary": "Reign of Talon S5 Launch Link Account ↗ Blizzard · Oct 6 – Nov 3 ⏱ Channels: All Channels Something wicked this way comes… Feed your hunger in Reign of Talon: Season 5 - A Grim Doctrine! Celebrate the launch of Season 5 with your favorite streamers, and earn cosmetics to close the penultimate chapter of the Reign of Talon!",
+      "fingerprint": "7f592ecdf001cfe4002c90ce10aa872b0749e72b6bb8ead5292c8d12af1552fe",
+      "official": false,
+      "detected_at": "2026-10-18T05:58:22+00:00",
+      "start": "October 6, 2026",
+      "end": "November 3, 2026",
+      "remaining": "16d 2h 1m",
+      "rewards": [
+        "Heroes of Heart Avatar",
+        "Hollow Hearts Avatar",
+        "Hollow Hearts Spray",
+        "RoT Lootbox",
+        "Heroes of Heart Spray",
+        "RoT Epic Lootbox"
+      ],
+      "source_refs": [
+        [
+          "TwitchDrops.app",
+          "https://twitchdrops.app/game/overwatch-2"
         ]
       ]
     }
