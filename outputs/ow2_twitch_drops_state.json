@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-23T05:01:10+00:00",
+  "updated_at": "2026-10-23T06:32:00+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe",
@@ -7,12 +7,12 @@
       "title": "OWCS Stage 3 Season",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "OWCS Stage 3 Season Link Account ↗ Blizzard · Oct 10 – Oct 26 ⏱ Channels: ow_esports, OW_ESPORTS_JP Celebrate the OWCS Stage 3 Regular Season with special viewer rewards! Watch 1 hour to get the Prost Spray, 2 hours to get the Purrfect Afternoon Spray, 3 hours to get the Skål Spray, 4 hours to get the Banana Cat Spray, 6 hours to get the Autumn Vibes Name Card, 8 hours to get the Banana Cat Icon, and 10 hours to get an Esports Loot Box",
-      "fingerprint": "e5b3ff9f00feb7e54ea6163d1976edc49ff706844688ef5a8340d4cf34ca095a",
+      "fingerprint": "5928a36ee99bcdb323695f773fd4f005e02399954575776241c01bca037b825d",
       "official": true,
-      "detected_at": "2026-10-23T05:01:09+00:00",
+      "detected_at": "2026-10-23T06:31:59+00:00",
       "start": "October 10, 2026",
       "end": "October 25, 2026",
-      "remaining": "2d 22h 58m",
+      "remaining": "2d 21h 28m",
       "rewards": [
         "Prost Spray",
         "Purrfect Afternoon Spray",
@@ -39,12 +39,12 @@
       "title": "Reign of Talon S5 Launch",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Launch Link Account ↗ Blizzard · Oct 6 – Nov 3 ⏱ Channels: All Channels Something wicked this way comes… Feed your hunger in Reign of Talon: Season 5 - A Grim Doctrine! Celebrate the launch of Season 5 with your favorite streamers, and earn cosmetics to close the penultimate chapter of the Reign of Talon!",
-      "fingerprint": "c28d7fd7a0c27ef6fc39cdd6d122f7e49e66bece6bdd14eed9e388fd0a2c1669",
+      "fingerprint": "1214f03b25ebe393016d75e382f2cd8292144ed065c501b18a548af457f874be",
       "official": false,
-      "detected_at": "2026-10-23T05:01:09+00:00",
+      "detected_at": "2026-10-23T06:31:59+00:00",
       "start": "October 6, 2026",
       "end": "November 3, 2026",
-      "remaining": "11d 2h 58m",
+      "remaining": "11d 1h 28m",
       "rewards": [
         "Heroes of Heart Avatar",
         "Hollow Hearts Avatar",
