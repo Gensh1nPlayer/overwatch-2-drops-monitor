@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-10-24T06:29:42+00:00",
+  "updated_at": "2026-10-24T11:13:50+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe",
       "source": "TwitchDrops.app",
       "title": "OWCS Stage 3 Season",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "OWCS Stage 3 Season Link Account ↗ Blizzard · Oct 10 – Oct 26 ⏱ Channels: ow_esports, OW_ESPORTS_JP Celebrate the OWCS Stage 3 Regular Season with special viewer rewards! Watch 1 hour to get the Prost Spray, 2 hours to get the Purrfect Afternoon Spray, 3 hours to get the Skål Spray, 4 hours to get the Banana Cat Spray, 6 hours to get the Autumn Vibes Name Card, 8 hours to get the Banana Cat Icon, and 10 hours to get an Esports Loot Box",
-      "fingerprint": "2a8bb23873053f0b84b937204e49d3b77ab8bbefd99e5f0ca1597b63284911bd",
+      "summary": "OWCS Stage 3 Season Link Account ↗ Blizzard · Oct 10 – Oct 26 ⏱ Channels: ow_esports, OW_ESPORTS_JP, Unter, CommanderX, Emongg + 22 more, Warn, Poko, KarQ, Nitrao, 6Cyx, mL7support, Rakattack, ta1yo_tv, メルトンめるとん, hadi_ow, AngrodTralari, teetawatv3, HammerKick, Tommathan, franciscoow, ProfoundRice, ZBRA, 天羽衣_ななしいんく, chosen_ow, AVRL, August, iddqd Celebrate the OWCS Stage 3 Regular Season with special viewer rewards! Watch 1 hour to get the Prost Spray, 2 hours to get the Purrfect Afternoon Spray, 3 hours to get the Skål Spray, 4 hours to get the Banana Cat Spray, 6 hours to get the Autumn Vibes Name Card, 8 hours to get the Banana Cat Icon, and 10 hours to get an Esports Loot Box",
+      "fingerprint": "7097ea8d30bcfde5542da21ec207e2d561b4bc5135128caf452ce221f3d88b78",
       "official": true,
-      "detected_at": "2026-10-24T06:29:41+00:00",
+      "detected_at": "2026-10-24T11:13:37+00:00",
       "start": "October 10, 2026",
       "end": "October 25, 2026",
-      "remaining": "1d 21h 30m",
+      "remaining": "1d 16h 46m",
       "rewards": [
         "Prost Spray",
         "Purrfect Afternoon Spray",
@@ -33,18 +33,40 @@
         ]
       ]
     },
+    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|16232a9bfbca": {
+      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|16232a9bfbca",
+      "source": "Overwatch Esports Rewards 页面",
+      "title": "2026 OWCS Stage 3 Regular Season Rewards (10/10 - 10/25)",
+      "url": "https://esports.overwatch.com/en-us/rewards",
+      "summary": "2026 OWCS Stage 3 Regular Season Rewards (10/10 - 10/25)\\\"}],[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\"font-config text-[18px] leading-none text-white/80 md:text-[21px]\\\",\\\"children\\\":\\\"Tune in to the Stage 3 Regular Season to earn the following Rewards:\\\"}]]}],[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\"grid grid-cols-2 gap-4 md:gap-5 xl:grid-cols-4\\\",\\\"children\\\":[[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\" transition-background group relative flex max-h-[220px] min-h-[220px] min-w-[160px] max-w-[160px] flex-col items-center justify-end gap-y-5 overflow-hidden bg-ow-secondary/15 duration-300 hover:bg-ow-secondary/40 md:max-h-[381px] md:min-h-[381px] md:min-w-[322px] md:max-w-[322px] md:gap-y-[50px] xl:max-h-[325px] xl:min-h-[325px] xl:min-w-[275px] xl:max-w-[275px] xl:gap-y-5 3xl:max-h-[430px] 3xl:min-h-[430px] 3xl:min-w-[363px] 3xl:max-w-[363px] 3xl:gap-y-[50px] \\\",\\\"children\\\":[[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\" flex max-h-[100px] min-h-[100px] min-w-[100px] max-w-[100px] items-center justify-center overflow-hidden bg-white bg-[url('/img/lines-light.png')] bg-cover bg-center transition-transform duration-300 group-hover:motion-safe:-translate-y-2 md:max-h-[205px] md:min-h-[205px] md:min-w-[205px] md:max-w-[205px] \\\",\\\"children\\\":[\\\"$\\\",\\\"$L14\\\",null,{\\\"src\\\":\\\"https://a.storyblok.com/f/267720/2868x2868/8dbbd40bd4/prostspray-1.png\\\",\\\"width\\\":1025,\\\"height\\\":1025,\\\"quality\\\":75,\\\"alt\\\":\\\"\\\",\\\"className\\\":\\\"h-full w-full object-cover transition-transform duration-300 group-hover:motion-safe:scale-[108%]\\\"}]}],[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\" mb-3 px-1 text-center text-white transition-transform duration-300 group-hover:motion-safe:-translate-y-2 md:mb-[18px] xl:mb-3 3xl:mb-10 \\\",\\\"children\\\":[[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\" line-clamp-2 pr-1 font-bignoodletoooblique text-",
+      "fingerprint": "d9d3445f96a2ab894b58eed98f85620866fa5f77492d9038e4bbacf187ee2042",
+      "official": true,
+      "detected_at": "2026-10-24T11:13:37+00:00",
+      "start": "October 10, 2026",
+      "end": "October 25, 2026",
+      "remaining": "",
+      "rewards": [
+        "\\\""
+      ],
+      "source_refs": [
+        [
+          "Overwatch Esports Rewards 页面",
+          "https://esports.overwatch.com/en-us/rewards"
+        ]
+      ]
+    },
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd",
       "source": "TwitchDrops.app",
       "title": "Reign of Talon S5 Launch",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Launch Link Account ↗ Blizzard · Oct 6 – Nov 3 ⏱ Channels: All Channels Something wicked this way comes… Feed your hunger in Reign of Talon: Season 5 - A Grim Doctrine! Celebrate the launch of Season 5 with your favorite streamers, and earn cosmetics to close the penultimate chapter of the Reign of Talon!",
-      "fingerprint": "bb6363b6f3e45347a31e6e5ae8d8a6b5c810ac96962860e94c20527342038ddf",
+      "fingerprint": "42365724a6ac7d70ea6f21729c76f458b4dad1c552edc5be951390da5bb30b1a",
       "official": false,
-      "detected_at": "2026-10-24T06:29:41+00:00",
+      "detected_at": "2026-10-24T11:13:37+00:00",
       "start": "October 6, 2026",
       "end": "November 3, 2026",
-      "remaining": "10d 1h 30m",
+      "remaining": "9d 20h 46m",
       "rewards": [
         "Heroes of Heart Avatar",
         "Hollow Hearts Avatar",
