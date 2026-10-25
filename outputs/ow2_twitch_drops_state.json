@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-24T23:21:29+00:00",
+  "updated_at": "2026-10-25T00:07:32+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe",
@@ -7,12 +7,12 @@
       "title": "OWCS Stage 3 Season",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "OWCS Stage 3 Season Link Account ↗ Blizzard · Oct 10 – Oct 26 ⏱ Channels: ow_esports, OW_ESPORTS_JP, Emongg, DisguisedToast, CommanderX + 87 more, Rakattack, FefeGG, owBRAIN, ويلي, modchi23, BlackSwordz, TwisMinds, Toniki, tycho_ow2, Txao, Virtuspro, 쪼물락낙지, CR_rion, kinapoppo, ow_uruca, pge4, hadi_ow, Ocie_Casts, بيجو, Cooruja, Unter, Poko, メルトンめるとん, ta1yo_tv, tr33_ow, Frankiep423, beaver, BroYouWack, Fareeha, MixedFreight, Noserino, ChristalRaine, Purpzuki, ashtrology, MasterIanGamer, JOYSTICK, almost_poe, conormcleod17, Apply, Aspen, 6Cyx, Deku, FroggerOW, hiimsky, iddqd, DanielFenner, AngrodTralari, Nitrao, Sesuko, hoshimi0000, mL7support, JWantedL, POGstream, Skiesti, sunshinebread, cowfee, August, KarQ, sooshi, Warn, ZBRA, Flats, chosen_ow, Tommathan, supertf, HammerKick, teetawatv3, 天羽衣_ななしいんく, pirate_ow_, Peurle_ow, Kayeosee, KssarPlayz, TipsyKitty, Questron, DamS_OW, putterow, Kajor_, custa, Bullskunk, LhCloudy27, Zaroide, PlayOfTheJames, CLEAR__OW, bunnimoni, ProfoundRice, Somnus, gappo3 Celebrate the OWCS Stage 3 Regular Season with special viewer rewards! Watch 1 hour to get the Prost Spray, 2 hours to get the Purrfect Afternoon Spray, 3 hours to get the Skål Spray, 4 hours to get the Banana Cat Spray, 6 hours to get the Autumn Vibes Name Card, 8 hours to get the Banana Cat Icon, and 10 hours to get an Esports Loot Box",
-      "fingerprint": "bbf345a13aa2b84e5a20b889c5e9abb63f52e3579404ec3477d48792773fe906",
+      "fingerprint": "dea241328ca4980b94e381e4276137ef6e0dd1c7fa5206b167dae81cb694384d",
       "official": true,
-      "detected_at": "2026-10-24T23:21:29+00:00",
+      "detected_at": "2026-10-25T00:07:32+00:00",
       "start": "October 10, 2026",
       "end": "October 25, 2026",
-      "remaining": "1d 4h 38m",
+      "remaining": "1d 3h 52m",
       "rewards": [
         "Prost Spray",
         "Purrfect Afternoon Spray",
@@ -31,6 +31,14 @@
           "Overwatch Esports Rewards 页面",
           "https://esports.overwatch.com/en-us/rewards"
         ]
+      ],
+      "campaign_keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe",
+        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|545cdf0c41ce"
+      ],
+      "campaign_titles": [
+        "2026 OWCS Stage 3 Regular Season Rewards (10/10 - 10/25)",
+        "OWCS Stage 3 Season"
       ]
     },
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd": {
@@ -39,12 +47,12 @@
       "title": "Reign of Talon S5 Launch",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Launch Link Account ↗ Blizzard · Oct 6 – Nov 3 ⏱ Channels: All Channels Something wicked this way comes… Feed your hunger in Reign of Talon: Season 5 - A Grim Doctrine! Celebrate the launch of Season 5 with your favorite streamers, and earn cosmetics to close the penultimate chapter of the Reign of Talon!",
-      "fingerprint": "3edf20479bfeffafe1c0b8aceb929150def4dd31dbeab5442b50e27595df7aa4",
+      "fingerprint": "76be58b866ec1f945b0edde3b3b70dd8befe54632e032a76fc79a58f2a612e24",
       "official": false,
-      "detected_at": "2026-10-24T23:21:29+00:00",
+      "detected_at": "2026-10-25T00:07:32+00:00",
       "start": "October 6, 2026",
       "end": "November 3, 2026",
-      "remaining": "9d 8h 38m",
+      "remaining": "9d 7h 52m",
       "rewards": [
         "Heroes of Heart Avatar",
         "Hollow Hearts Avatar",
@@ -58,7 +66,45 @@
           "TwitchDrops.app",
           "https://twitchdrops.app/game/overwatch-2"
         ]
+      ],
+      "campaign_keys": [
+        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd"
+      ],
+      "campaign_titles": [
+        "Reign of Talon S5 Launch"
       ]
     }
-  }
+  },
+  "notified_events": {
+    "88ba9ce724b64cd0d3e52d35ac412628ad862c81290526849697e3d79803a11a": {
+      "title": "OWCS Stage 3 Season",
+      "keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a4cea1a006fe",
+        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|545cdf0c41ce"
+      ],
+      "titles": [
+        "owcs stage 3 season"
+      ],
+      "campaign_ids": [],
+      "start": "October 10, 2026",
+      "end": "October 25, 2026",
+      "recorded_at": "2026-10-25T00:07:32+00:00",
+      "status": "migrated"
+    },
+    "63522de210161996c7e095cb6ad688e57f5d37ae1515fb7a8be9e582a75378c2": {
+      "title": "Reign of Talon S5 Launch",
+      "keys": [
+        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd"
+      ],
+      "titles": [
+        "reign of talon s5 launch"
+      ],
+      "campaign_ids": [],
+      "start": "October 6, 2026",
+      "end": "November 3, 2026",
+      "recorded_at": "2026-10-25T00:07:32+00:00",
+      "status": "migrated"
+    }
+  },
+  "notification_policy": "once-per-event-v1"
 }
