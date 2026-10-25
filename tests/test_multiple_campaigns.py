@@ -87,13 +87,14 @@ class MultipleCampaignTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             monitor.parse_source(monitor.SOURCES[0], doc)
 
-    def test_source_change_does_not_hide_real_reward_change(self):
+    def test_source_and_reward_changes_keep_the_same_event_identity(self):
         old = self.official()
         new = monitor.synthesize_items([old, *monitor.parse_source(monitor.SOURCES[0], page())])
         current = next(i for i in new if i.title == 'OWCS Stage 3 Season')
-        self.assertTrue(monitor._same_campaign_after_source_change(asdict(old), current))
+        record = monitor._event_record(old)
+        self.assertTrue(monitor._event_matches(record, current))
         changed = replace(current, rewards=(*current.rewards, 'New skin'))
-        self.assertFalse(monitor._same_campaign_after_source_change(asdict(old), changed))
+        self.assertTrue(monitor._event_matches(record, changed))
 
     def test_single_legacy_campaign_remains_supported(self):
         doc = ('Overwatch Viewer Streamer Kimbap Spray Watch 2h Active Campaigns '

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       notify_existing:
-        description: "Send the current activity immediately"
+        description: "Include current events on first initialization (never resend recorded events)"
         required: true
         default: false
         type: boolean

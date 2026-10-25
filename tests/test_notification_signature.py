@@ -46,7 +46,7 @@ class NotificationSignatureTests(unittest.TestCase):
             monitor.notification_signature(new),
         )
 
-    def test_fixed_end_date_change_still_triggers_notification(self) -> None:
+    def test_diagnostic_signature_retains_fixed_end_date_changes(self) -> None:
         old = self.campaign(end="September 14, 2026")
         new = self.campaign(end="September 15, 2026")
         self.assertNotEqual(
@@ -54,7 +54,7 @@ class NotificationSignatureTests(unittest.TestCase):
             monitor.notification_signature(new),
         )
 
-    def test_reward_change_still_triggers_notification(self) -> None:
+    def test_diagnostic_signature_retains_reward_changes(self) -> None:
         old = self.campaign(end="in 19h 56m")
         new = self.campaign(end="in 17h 26m")
         new["rewards"].append("BlizzCon Day 2 Drop 3")

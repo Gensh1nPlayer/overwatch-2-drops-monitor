@@ -13,7 +13,7 @@ Monitors public Overwatch 2 Twitch Drops and sends English alerts through a Disc
 - 不同日期的官方 Rewards 分段分别处理，不会粘合。 / Official Rewards sections with different dates stay separate.
 - 同时进行的活动逐个解析，Viewer 奖励按卡片所属活动分配，排除历史和 Streamer 奖励。 / Concurrent campaigns are parsed separately; Viewer cards are assigned to their named campaign, excluding past and Streamer rewards.
 - 官方页面真实重复奖励显示为 `x2`；不同来源不会重复相加。 / Real duplicate rewards show as `x2`; the same reward is never added across sources.
-- 动态 `Time left`/`Ends: in ...` 倒计时不会触发重复通知；固定日期、奖励或活动信息变化仍会提醒。 / Dynamic `Time left`/`Ends: in ...` countdowns do not trigger duplicate alerts; fixed dates, rewards, and campaign changes still do.
+- 同一个活动只提醒一次。倒计时、标题/来源修正、日期和奖励更新均不重发；不同场次/日期段的新活动独立通知。 / Each event is announced once. Countdown, title/source corrections, date and reward updates do not resend it; new event occurrences are tracked separately.
 
 ## Sources / 来源
 
@@ -41,8 +41,8 @@ Run one real check:
 python outputs/ow2_twitch_drops_monitor.py --once
 ```
 
-The state file is `outputs/ow2_twitch_drops_state.json`. Keep it to prevent duplicate notifications.
-状态文件用于去重，请勿随意删除。
+The state file is `outputs/ow2_twitch_drops_state.json`. Its `notified_events` history survives empty campaign lists and prevents repeat alerts. Existing saved campaigns migrate silently. Failed deliveries are retried.
+状态中的 `notified_events` 永久保留已提醒记录，活动下架或页面恢复后也不重复。旧状态自动迁移，失败推送下轮重试；请勿删除状态文件。
 
 ## GitHub Actions / GitHub 自动运行
 
@@ -52,8 +52,8 @@ The state file is `outputs/ow2_twitch_drops_state.json`. Keep it to prevent dupl
 4. Grant the workflow `contents: write` permission so it can save the state file.
 5. Run the workflow once from **Actions → Run workflow**.
 
-首次初始化时将 `notify_existing` 设为 `false`；如果要实际测试 Webhook，设为 `true`。
-For first-time initialization, use `notify_existing: false`; to send the current campaign as a test, use `true`.
+首次初始化默认 `notify_existing: false`，只建基线；设为 `true` 时首次也推送当前活动。此选项不会强制重发已记录的活动。
+Use `notify_existing: false` for a silent first baseline, or `true` to announce current events on initialization. This option never forces a resend of a recorded event.
 
 The scheduled workflow uses UTC and may be delayed by GitHub during high load. See the [GitHub Actions schedule documentation](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#schedule) and [GitHub Secrets documentation](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions).
 

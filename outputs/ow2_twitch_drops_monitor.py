@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any, Iterable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse
+from urllib.parse import urlparse, parse_qs
 
 
 DEFAULT_USER_AGENT = "OW2-Twitch-Drops-Monitor/1.0 (+public announcement monitor)"
@@ -58,6 +58,8 @@ class Item:
     remaining: str = ""
     rewards: tuple[str, ...] = ()
     source_refs: tuple[tuple[str, str], ...] = ()
+    campaign_keys: tuple[str, ...] = ()
+    campaign_titles: tuple[str, ...] = ()
 
 
 SOURCES = (
@@ -491,7 +493,13 @@ def parse_deep_index_html(source: Source, document: str) -> list[Item]:
 
 
 def current_future_text(document: str, source: Source) -> str:
-    text = clean_text(document)
+    if source.name == "Overwatch Esports Rewards 页面":
+        # Hydration/streaming payloads are not visible reward sections.
+        parser = _PageParser()
+        parser.feed(document)
+        text = parser.root.text()
+    else:
+        text = clean_text(document)
     lower = text.lower()
     cut_markers = ("past drops", "past campaigns", "ended campaigns", "historical drops")
     cut_positions = [lower.find(marker) for marker in cut_markers if lower.find(marker) >= 0]
@@ -973,7 +981,8 @@ def _is_actionable_campaign(item: Item) -> bool:
     if re.search(r"\b(?:page|public\s+Drops\s+page)\s+updated\b", item.title, flags=re.I):
         return False
     title = display_text(item.title)
-    return bool(title and item.rewards and (item.start or item.end or _is_direct_campaign(item)))
+    return bool(title and item.rewards and all(any(ch.isalnum() for ch in reward) for reward in item.rewards)
+                and (item.start or item.end or _is_direct_campaign(item)))
 
 
 def _reward_keys(item: Item) -> set[str]:
@@ -1072,6 +1081,8 @@ def _synthesize_group(items: list[Item]) -> Item:
         remaining=remaining,
         rewards=rewards,
         source_refs=tuple(source_refs),
+        campaign_keys=tuple(dict.fromkeys(key for item in items for key in (item.key, *item.campaign_keys))),
+        campaign_titles=tuple(dict.fromkeys(title for item in items for title in (item.title, *item.campaign_titles))),
     )
 
 
@@ -1085,7 +1096,9 @@ def synthesize_items(items: list[Item]) -> list[Item]:
         "Twitch Drops Campaigns": 1,
         "TwitchDrops.app": 2,
     }
-    ordered = sorted(items, key=lambda item: source_priority.get(item.source, 3))
+    ordered = sorted((item for item in items if not item.rewards or all(
+        any(ch.isalnum() for ch in reward) for reward in item.rewards
+    )), key=lambda item: source_priority.get(item.source, 3))
     groups: list[list[Item]] = []
     for item in ordered:
         matches = [
@@ -1142,7 +1155,7 @@ def stable_schedule_value(value: Any) -> str:
 
 
 def notification_signature(item: Item | dict[str, Any]) -> str:
-    """Return only the campaign fields that should trigger an alert.
+    """Return a snapshot signature for diagnostics, not resend eligibility.
 
     Countdown text, fetch timestamps, summaries, and source-page rendering are
     intentionally excluded because they change naturally while the campaign
@@ -1168,23 +1181,68 @@ def notification_signature(item: Item | dict[str, Any]) -> str:
     )
 
 
-def _same_campaign_after_source_change(previous: dict[str, Any], item: Item) -> bool:
-    """Migrate display-source changes without re-alerting an identical event."""
-    if previous.get("source") == item.source:
-        return False
-    old_refs = {tuple(ref) for ref in previous.get("source_refs", ())}
-    if not old_refs.intersection(item.source_refs):
-        return False
-    old_start, old_end = _calendar_date(previous.get("start", "")), _calendar_date(previous.get("end", ""))
-    if not old_start or not old_end:
-        return False
-    return (old_start == _calendar_date(item.start) and old_end == _calendar_date(item.end)
-            and Counter(map(reward_key, previous.get("rewards", ()))) == Counter(map(reward_key, item.rewards)))
+def _event_title(value: str) -> str:
+    """Normalize display-source aliases while retaining event/day identifiers."""
+    value = re.sub(r"\([^)]*\d{1,2}/\d{1,2}[^)]*\)", " ", value.casefold())
+    value = re.sub(r"\b20\d{2}\b|\bregular\b|\brewards?\b|\btwitch\s+drops?\b", " ", value)
+    value = re.sub(r"\bseason\s*(\d+)\b", r"s\1", value)
+    return re.sub(r"[\W_]+", " ", value).strip()
 
 
-def save_state(path: Path, items: dict[str, Item]) -> None:
+def _twitch_campaign_id(url: str) -> str:
+    parsed = urlparse(url)
+    if parsed.hostname not in {"twitch.tv", "www.twitch.tv"} or parsed.path != "/drops/campaigns":
+        return ""
+    return next((values[0].casefold() for name, values in parse_qs(parsed.query).items()
+                 if name.casefold() == "dropid" and values), "")
+
+
+def _event_record(item: Item, status: str = "sent") -> dict[str, Any]:
+    campaign_id = _twitch_campaign_id(item.url)
+    return {"title": item.title, "keys": list(dict.fromkeys((item.key, *item.campaign_keys))),
+            "titles": list(dict.fromkeys(_event_title(title) for title in (item.title, *item.campaign_titles))),
+            "campaign_ids": [campaign_id] if campaign_id else [], "start": item.start,
+            "end": stable_schedule_value(item.end), "recorded_at": utc_now(), "status": status}
+
+
+def _event_matches(record: dict[str, Any], item: Item) -> bool:
+    campaign_id = _twitch_campaign_id(item.url)
+    ids = record.get("campaign_ids", [])
+    if ids and campaign_id:
+        return campaign_id in ids
+    # A recurring title in a later, non-overlapping window is a new event.
+    old_start, old_end = _calendar_date(record.get("start", "")), _calendar_date(record.get("end", ""))
+    start, end = _calendar_date(item.start), _calendar_date(item.end)
+    if (old_end and start and start > old_end) or (end and old_start and end < old_start):
+        return False
+    if set((item.key, *item.campaign_keys)).intersection(record.get("keys", [])):
+        return True
+    titles = {_event_title(title) for title in (item.title, *item.campaign_titles)}
+    return bool(titles.intersection(record.get("titles", [])) and old_start and start
+                and (old_start == start or (old_end and end and max(old_start, start) < min(old_end, end))))
+
+
+def _remember_event(events: dict[str, Any], item: Item, status: str = "sent") -> str:
+    for event_id, record in events.items():
+        if _event_matches(record, item):
+            aliases = _event_record(item)
+            for field_name in ("keys", "titles", "campaign_ids"):
+                for value in aliases[field_name]:
+                    if value and value not in record.setdefault(field_name, []):
+                        record[field_name].append(value)
+            return event_id
+    record = _event_record(item, status)
+    event_id = fingerprint("event|" + (_twitch_campaign_id(item.url) or item.key + "|" + item.start))
+    events[event_id] = record
+    return event_id
+
+
+def save_state(path: Path, items: dict[str, Item], notified_events: dict[str, Any] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"updated_at": utc_now(), "items": {key: asdict(item) for key, item in items.items()}}
+    if notified_events is not None:
+        payload["notified_events"] = notified_events
+        payload["notification_policy"] = "once-per-event-v1"
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(path)
@@ -1279,6 +1337,16 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
     old_items = old_payload.get("items", {})
     if not isinstance(old_items, dict):
         old_items = {}
+    raw_events = old_payload.get("notified_events")
+    events = {key: value for key, value in raw_events.items() if isinstance(value, dict)} if isinstance(raw_events, dict) else {}
+    if not isinstance(raw_events, dict):
+        # Existing saved items were already delivered or deliberately baselined.
+        # Import them once so deploying the new policy never resends them.
+        for raw_item in old_items.values():
+            try:
+                _remember_event(events, Item(**raw_item), status="migrated")
+            except (TypeError, ValueError):
+                continue
 
     current: dict[str, Item] = {item.key: item for item in collected}
     failed_source_names = {
@@ -1298,37 +1366,34 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
 
     changed: list[Item] = []
     for item in collected:
-        previous = old_items.get(item.key)
-        if previous is None:
-            # Suppress existing campaigns only while creating the very first
-            # baseline. Once a state file has been initialized, a new key is a
-            # genuinely new campaign and must be announced.
-            if notify_existing or state_initialized:
-                changed.append(item)
-        elif (notification_signature(previous) != notification_signature(item)
-              and not _same_campaign_after_source_change(previous, item)):
-            changed.append(item)
+        if any(_event_matches(record, item) for record in events.values()):
+            _remember_event(events, item)
+            continue
+        if not state_initialized and not notify_existing:
+            _remember_event(events, item, status="baseline")
+            continue
+        if any(_event_matches(_event_record(pending), item) for pending in changed):
+            continue
+        changed.append(item)
 
-    sent_keys: set[str] = set()
     if not changed:
-        print("[info] 没有新的掉宝公告或活动页变化")
+        print("[info] 没有尚未提醒的新活动；已提醒的活动不重复发送")
     else:
-        print(f"[info] 检测到 {len(changed)} 条新变化")
+        print(f"[info] 检测到 {len(changed)} 个尚未提醒的新活动")
         for item in changed[:max_notifications]:
             try:
                 post_discord(item, dry_run=dry_run)
-                sent_keys.add(item.key)
-                print(f"[sent] {item.title} -> Discord")
+                _remember_event(events, item)
+                print(f"[{'preview' if dry_run else 'sent'}] {item.title} -> Discord")
             except (HTTPError, URLError, TimeoutError, RuntimeError, OSError) as exc:
                 print(f"[warn] Discord 推送失败：{exc}", file=sys.stderr)
         if len(changed) > max_notifications:
             print(f"[warn] 本轮仅推送前 {max_notifications} 条，其余将在下一轮继续处理", file=sys.stderr)
 
     if not dry_run:
-        changed_keys = {item.key for item in changed}
         persisted: dict[str, Item] = {}
         for key, item in current.items():
-            if key not in changed_keys or key in sent_keys:
+            if any(_event_matches(record, item) for record in events.values()):
                 persisted[key] = item
                 continue
             previous = old_items.get(key)
@@ -1338,7 +1403,7 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
                 persisted[key] = Item(**previous)
             except (TypeError, ValueError):
                 continue
-        save_state(state_path, persisted)
+        save_state(state_path, persisted, events)
 
     if errors:
         print(f"[warn] 有 {len(errors)} 个来源检查失败；下轮会重试", file=sys.stderr)
@@ -1348,7 +1413,7 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="监控 Overwatch 2 Twitch Drops 公开公告并推送到 Discord")
     parser.add_argument("--once", action="store_true", help="只检查一次；默认持续轮询")
-    parser.add_argument("--notify-existing", action="store_true", help="首次运行也推送当前已发现的项目")
+    parser.add_argument("--notify-existing", action="store_true", help="首次初始化也推送当前活动；已提醒活动不重发")
     parser.add_argument("--dry-run", action="store_true", help="只打印将发送的内容，不访问 Discord，也不写状态文件")
     parser.add_argument("--state", default=os.getenv("STATE_FILE", DEFAULT_STATE_FILE), help="状态文件路径")
     parser.add_argument(
