@@ -1054,7 +1054,7 @@ def _group_match_score(group: list[Item], item: Item) -> int:
     combined = [*group, item]
     official = next((entry for entry in combined if entry.source == SOURCES[1].name), None)
     app = next((entry for entry in combined if entry.source == SOURCES[0].name), None)
-    if _verify_reward_sources(official, app) == "matched":
+    if official and app and _verify_reward_sources(official, app) in {"matched", "reconciled"}:
         return 110
 
     item_rewards = _reward_keys(item)
@@ -1093,13 +1093,24 @@ def _group_match_score(group: list[Item], item: Item) -> int:
 
 
 def _verify_reward_sources(official: Item | None, app: Item | None) -> str:
-    if not official or not app:
+    primary = official or app
+    if primary is None:
         return "missing-source"
+    complete = (len(primary.reward_details) == len(primary.rewards) and bool(primary.rewards)
+                and all(minutes > 0 and any(ch.isalnum() for ch in name)
+                        and not re.search(r"\bdrop\s*\d+\s*$|\\\\|[{}<>]", name, flags=re.I)
+                        for name, minutes in primary.reward_details))
+    if not complete:
+        return "incomplete-rewards"
+    if not _calendar_date(primary.start) or not _calendar_date(primary.end):
+        return "incomplete-dates"
+    if not official or not app:
+        return "official-only" if official else "twitch-only"
     starts = [_calendar_date(item.start) for item in (official, app)]
     ends = [_calendar_date(item.end) for item in (official, app)]
     if not all(starts + ends):
         return "incomplete-dates"
-    if abs((starts[0] - starts[1]).days) > 1 or abs((ends[0] - ends[1]).days) > 1:
+    if max(starts) > min(ends):
         return "date-conflict"
     titles = [_event_title(item.title) for item in (official, app)]
     day_numbers = [re.search(r"\bday\s*(\d+)", title) for title in titles]
@@ -1108,9 +1119,13 @@ def _verify_reward_sources(official: Item | None, app: Item | None) -> str:
     tokens = [set(re.sub(r"\bgroups\b", "group", title).split()) for title in titles]
     if titles[0] != titles[1] and len(tokens[0] & tokens[1]) < 2:
         return "event-conflict"
+    same_title = titles[0] == titles[1]
+    reconciled = abs((starts[0] - starts[1]).days) > 1 or abs((ends[0] - ends[1]).days) > 1
+    if reconciled and not same_title:
+        return "date-conflict"
     left, right = list(official.reward_details), list(app.reward_details)
     if not left or len(left) != len(right) or len(left) != len(official.rewards) or len(right) != len(app.rewards):
-        return "incomplete-rewards"
+        return "reconciled" if same_title else "incomplete-rewards"
     used: set[int] = set()
     def name_key(value: str) -> str:
         value = re.sub(r"^\d+\s+", "", reward_key(value))
@@ -1122,14 +1137,22 @@ def _verify_reward_sources(official: Item | None, app: Item | None) -> str:
         if exact:
             candidates = exact[:1]
         if len(candidates) != 1:
+            if same_title:
+                return "reconciled"
             return "watch-time-conflict"
         index, full_name = candidates[0]
         a, b = name_key(name), name_key(full_name)
         placeholder = bool(re.search(r"\bdrop\s*\d+\s*$", name, flags=re.I))
         if a != b and not (min(len(a), len(b)) >= 12 and (a.startswith(b) or b.startswith(a))) and not placeholder:
-            return "reward-conflict"
+            if not same_title:
+                return "reward-conflict"
+            reconciled = True
         used.add(index)
-    return "matched"
+    return "reconciled" if reconciled else "matched"
+
+
+def _notification_ready(item: Item) -> bool:
+    return item.verification in {"matched", "reconciled", "twitch-only", "official-only"}
 
 
 def _synthesize_group(items: list[Item]) -> Item:
@@ -1403,8 +1426,8 @@ def build_discord_payload(item: Item) -> dict[str, Any]:
 
 
 def post_discord(item: Item, dry_run: bool = False) -> None:
-    if item.verification != "matched":
-        raise RuntimeError("活动尚未通过 TwitchDrops.app 与官方 Rewards 的逐项交叉核验")
+    if not _notification_ready(item):
+        raise RuntimeError("活动奖励信息尚不完整，或无法确认各来源对应同一活动")
     payload = build_discord_payload(item)
     if dry_run:
         preview = json.dumps(payload, ensure_ascii=False, indent=2)
@@ -1477,9 +1500,11 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
 
     changed: list[Item] = []
     for item in collected:
-        if item.verification != "matched":
-            print(f"[hold] {item.title}: 双来源核验未通过 ({item.verification})")
+        if not _notification_ready(item):
+            print(f"[hold] {item.title}: 活动信息待确认 ({item.verification})")
             continue
+        if item.verification == "reconciled":
+            print(f"[reconciled] {item.title}: 已按同一活动的官方完整奖励修正来源差异")
         if any(_event_matches(record, item) for record in events.values()):
             _remember_event(events, item)
             continue

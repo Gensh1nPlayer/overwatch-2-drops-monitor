@@ -114,8 +114,8 @@ class MultipleCampaignTests(unittest.TestCase):
             with patch.object(monitor, 'collect_items', return_value=(items, [])), \
                  patch.object(monitor, 'post_discord') as send, redirect_stdout(io.StringIO()):
                 monitor.run_once(state, False, False, 5)
-                send.assert_not_called()  # Launch has no matching official section yet.
-                self.assertEqual(len(json.loads(state.read_text(encoding='utf-8'))['items']), 1)
+                self.assertEqual([c.args[0].title for c in send.call_args_list], ['Reign of Talon S5 Launch'])
+                self.assertEqual(len(json.loads(state.read_text(encoding='utf-8'))['items']), 2)
                 send.reset_mock()
                 monitor.run_once(state, False, False, 5)
                 send.assert_not_called()

@@ -31,23 +31,45 @@ class SourceVerificationTests(unittest.TestCase):
         self.assertIn('Prost Spray — Watch 1h', message)
         self.assertIn('Esports Loot Box — Watch 10h', message)
 
-    def test_conflicting_reward_at_same_watch_time_is_not_sent(self):
+    def test_confirmed_event_uses_official_name_to_repair_source_disagreement(self):
         app = replace(self.app, reward_details=(('Wrong skin', 60), ('1 Esports Loot Box', 600)))
         item = monitor._synthesize_group([self.official, app])
-        self.assertNotEqual(item.verification, 'matched')
-        with self.assertRaises(RuntimeError):
-            monitor.post_discord(item, dry_run=True)
+        self.assertEqual(item.verification, 'reconciled')
+        self.assertTrue(monitor._notification_ready(item))
+        self.assertEqual(item.reward_details, self.official.reward_details)
 
-    def test_single_source_is_held(self):
-        self.assertNotEqual(monitor._synthesize_group([self.app]).verification, 'matched')
+    def test_twitch_exclusive_campaign_can_be_sent_without_esports_source(self):
+        item = monitor._synthesize_group([self.app])
+        self.assertEqual(item.verification, 'twitch-only')
+        self.assertTrue(monitor._notification_ready(item))
+        self.assertEqual(item.reward_details, self.app.reward_details)
 
     def test_different_dates_are_not_verified_even_with_same_rewards(self):
-        other = replace(self.app, start='October 15, 2026')
-        self.assertNotEqual(monitor._synthesize_group([self.official, other]).verification, 'matched')
+        other = replace(self.app, start='November 15, 2026', end='November 26, 2026')
+        self.assertFalse(monitor._notification_ready(monitor._synthesize_group([self.official, other])))
 
-    def test_missing_watch_slot_is_held(self):
+    def test_missing_auxiliary_watch_slot_is_completed_from_official_source(self):
         other = replace(self.app, reward_details=(('Prost Spray', 60),))
-        self.assertNotEqual(monitor._synthesize_group([self.official, other]).verification, 'matched')
+        item = monitor._synthesize_group([self.official, other])
+        self.assertEqual(item.verification, 'reconciled')
+        self.assertEqual(item.reward_details, self.official.reward_details)
+        self.assertTrue(monitor._notification_ready(item))
+
+    def test_confirmed_event_uses_official_watch_requirements_to_fix_auxiliary_data(self):
+        other = replace(self.app, reward_details=(('Prost Spray', 120), ('1 Esports Loot Box', 480)))
+        item = monitor._synthesize_group([self.official, other])
+        self.assertEqual(item.verification, 'reconciled')
+        self.assertEqual(item.reward_details, (('Prost Spray', 60), ('Esports Loot Box', 600)))
+        self.assertTrue(monitor._notification_ready(item))
+
+    def test_unrelated_event_cannot_supply_official_rewards(self):
+        other = replace(self.app, title='Reign of Talon S5 Launch')
+        item = monitor._synthesize_group([self.official, other])
+        self.assertFalse(monitor._notification_ready(item))
+
+    def test_twitch_exclusive_invalid_reward_data_is_still_held(self):
+        other = replace(self.app, rewards=('\\"',), reward_details=(('\\"', 60),))
+        self.assertFalse(monitor._notification_ready(monitor._synthesize_group([other])))
 
     def test_placeholder_name_needs_confirmed_event_and_matching_watch_slot(self):
         other = replace(self.app, reward_details=(('OWCS Drop 1', 60), ('1 Esports Loot Box', 600)))
