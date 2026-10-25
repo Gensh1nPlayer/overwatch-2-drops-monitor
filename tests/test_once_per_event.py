@@ -22,6 +22,7 @@ class OncePerEventTests(unittest.TestCase):
             official=False, detected_at='2026-10-25T00:00:00Z',
             start='October 10, 2026', end='October 25, 2026',
             rewards=('Prost Spray', 'Esports Loot Box'),
+            verification='matched',
             source_refs=(('TwitchDrops.app', monitor.SOURCES[0].url),),
         )
 

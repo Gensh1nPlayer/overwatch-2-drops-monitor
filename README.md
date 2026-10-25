@@ -9,6 +9,8 @@ Monitors public Overwatch 2 Twitch Drops and sends English alerts through a Disc
 - 只发布当前正在运行的活动；过滤未来活动和已结束活动。 / Publishes active campaigns only; future and ended campaigns are ignored.
 - 标题和活动链接优先使用 `TwitchDrops.app`。 / Campaign title and link come primarily from `TwitchDrops.app`.
 - Drops 内容和起止时间优先使用 `Overwatch Esports Rewards`。 / Reward names and dates come primarily from `Overwatch Esports Rewards`.
+- 发送前必须匹配 TwitchDrops.app 与官方 Rewards 的同一活动/日期段，并逐项核验奖励和观看时长。缺少官方对应内容、档位不完整或内容冲突时暂缓发送。 / Alerts require matching event dates, rewards, and watch thresholds from both sources. Missing official coverage, incomplete tiers, or conflicts hold delivery.
+- 输出采用官方卡片完整奖励标题和观看门槛，不使用页面截断标题、占位 Drop 编号或序列化数据。 / Messages use complete official card names and watch requirements, not clipped titles, placeholder Drop numbers, or hydration data.
 - `Twitch Drops Campaigns` 仅用于辅助校验。 / `Twitch Drops Campaigns` is used for validation only.
 - 不同日期的官方 Rewards 分段分别处理，不会粘合。 / Official Rewards sections with different dates stay separate.
 - 同时进行的活动逐个解析，Viewer 奖励按卡片所属活动分配，排除历史和 Streamer 奖励。 / Concurrent campaigns are parsed separately; Viewer cards are assigned to their named campaign, excluding past and Streamer rewards.
@@ -73,8 +75,8 @@ Overwatch New Drops Alert
 🔴 Ends: ...
 
 🎁 Drops:
-• Reward
-• Esports Loot Box x2
+• Reward — Watch 1h
+• Esports Loot Box x2 — Watch 8h / 10h
 
 Source: TwitchDrops.app · Overwatch Esports Rewards
 ```

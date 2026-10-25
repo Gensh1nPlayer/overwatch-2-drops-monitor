@@ -18,8 +18,10 @@ LAUNCH_REWARDS = ("Heroes of Heart Avatar", "Hollow Hearts Avatar", "Hollow Hear
 
 
 def card(name, campaign):
+    minutes = ([60, 120, 180, 240, 360, 480, 600][OWCS_REWARDS.index(name)] if name in OWCS_REWARDS
+               else [30, 60, 180, 360, 600, 900][LAUNCH_REWARDS.index(name)] if name in LAUNCH_REWARDS else 60)
     return (f'<div class="drop-card"><img alt="{name}"><div class="drop-name">{name}</div>'
-            f'<div class="drop-time">Watch 1h</div><div class="drop-campaign">{campaign}</div></div>')
+            f'<div class="drop-time">Watch {minutes}m</div><div class="drop-campaign">{campaign}</div></div>')
 
 
 def banner(title, dates):
@@ -49,7 +51,7 @@ class MultipleCampaignTests(unittest.TestCase):
 
     def official(self):
         text = ('Overwatch VIEWERSHIP INCENTIVES 2026 OWCS Stage 3 Regular Season Rewards (10/10 - 10/25) '
-                + ' '.join(f'{r} Watch 1 Hour' for r in OWCS_REWARDS[:-1])
+                + ' '.join(f'{r} Watch {hour} Hours' for r, hour in zip(OWCS_REWARDS[:-1], [1, 2, 3, 4, 6, 8]))
                 + ' Esports Loot Box Watch 10 Hours FAQ')
         return monitor.parse_source(monitor.SOURCES[1], text)[0]
 
@@ -112,8 +114,8 @@ class MultipleCampaignTests(unittest.TestCase):
             with patch.object(monitor, 'collect_items', return_value=(items, [])), \
                  patch.object(monitor, 'post_discord') as send, redirect_stdout(io.StringIO()):
                 monitor.run_once(state, False, False, 5)
-                self.assertEqual([c.args[0].title for c in send.call_args_list], ['Reign of Talon S5 Launch'])
-                self.assertEqual(len(json.loads(state.read_text(encoding='utf-8'))['items']), 2)
+                send.assert_not_called()  # Launch has no matching official section yet.
+                self.assertEqual(len(json.loads(state.read_text(encoding='utf-8'))['items']), 1)
                 send.reset_mock()
                 monitor.run_once(state, False, False, 5)
                 send.assert_not_called()

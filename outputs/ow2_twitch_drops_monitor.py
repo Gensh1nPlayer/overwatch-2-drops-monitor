@@ -60,6 +60,8 @@ class Item:
     source_refs: tuple[tuple[str, str], ...] = ()
     campaign_keys: tuple[str, ...] = ()
     campaign_titles: tuple[str, ...] = ()
+    reward_details: tuple[tuple[str, int], ...] = ()
+    verification: str = "unchecked"
 
 
 SOURCES = (
@@ -251,6 +253,7 @@ def item_for(
         end=end,
         remaining=remaining,
         rewards=rewards,
+        reward_details=extract_reward_details(source_text, rewards),
         source_refs=((source.name, source.url),),
     )
 
@@ -413,6 +416,23 @@ def extract_reward_titles(value: str) -> tuple[str, ...]:
             titles.append(title)
         previous_end = match.end()
     return _collapse_repeated_reward_sequence(tuple(titles))
+
+
+def watch_minutes(value: str) -> int:
+    value = re.sub(r"^\s*Watch\s*", "", value, flags=re.I).strip()
+    pattern = r"(\d+(?:\.\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|m)(?=\s|\d|$)"
+    parts = re.findall(pattern, value, flags=re.I)
+    if not parts or re.sub(pattern, "", value, flags=re.I).strip():
+        return 0
+    return int(sum(float(number) * (60 if unit.lower().startswith('h') else 1) for number, unit in parts))
+
+
+def extract_reward_details(value: str, rewards: tuple[str, ...]) -> tuple[tuple[str, int], ...]:
+    durations = re.findall(r"\bWatch\s+\d+(?:\.\d+)?\s*(?:hours?|hrs?|h|minutes?|mins?|m)\b"
+                           r"(?:\s+\d+\s*(?:hours?|hrs?|h|minutes?|mins?|m)\b)*", clean_text(value), flags=re.I)
+    if len(durations) != len(rewards):
+        return ()
+    return tuple((name, watch_minutes(duration)) for name, duration in zip(rewards, durations))
 
 
 def parse_forum_json(source: Source, document: str) -> list[Item]:
@@ -634,6 +654,39 @@ def _banner_schedule(banner: _PageNode) -> tuple[str, str, str]:
     return start, end, remaining
 
 
+def _complete_official_reward_cards(document: str, sections: list[Item]) -> list[Item]:
+    """Read full card text, including titles clipped visually by CSS."""
+    parser = _PageParser()
+    parser.feed(document)
+    by_heading = {normalize(item.title): item.key for item in sections}
+    details: dict[str, list[tuple[str, int]]] = {}
+    current = ""
+    for node in parser.root.walk():
+        children = [child for child in node.children if isinstance(child, _PageNode)]
+        if not children:
+            heading = normalize(node.text())
+            if heading in by_heading:
+                current = by_heading[heading]
+            elif heading == "faq":
+                current = ""
+        if current and len(children) == 2 and children[0].has_class("font-bignoodletoooblique"):
+            name, duration = children[0].text(), children[1].text()
+            minutes = watch_minutes(duration) if re.match(r"^Watch\s+", duration, flags=re.I) else 0
+            if name and minutes:
+                details.setdefault(current, []).append((display_text(name), minutes))
+    result = []
+    for item in sections:
+        cards = tuple(details.get(item.key, ()))
+        if cards:
+            for copies in range(2, len(cards) + 1):
+                if len(cards) % copies == 0 and cards[:len(cards) // copies] * copies == cards:
+                    cards = cards[:len(cards) // copies]
+                    break
+            item = replace(item, rewards=tuple(name for name, _ in cards), reward_details=cards)
+        result.append(item)
+    return result
+
+
 def _parse_campaign_cards(source: Source, document: str) -> list[Item] | None:
     parser = _PageParser()
     parser.feed(document)
@@ -650,27 +703,31 @@ def _parse_campaign_cards(source: Source, document: str) -> list[Item] | None:
     # Historical grids and Streamer rewards never contribute to Viewer campaigns.
     cards = [node for node in nodes[:next(i for i, node in enumerate(nodes) if node is active)]
              if node.has_class("drop-card")]
-    by_campaign: dict[str, list[str]] = {}
+    by_campaign: dict[str, list[tuple[str, int]]] = {}
     for card in cards:
         owner = card.class_text("drop-campaign")
         if not owner and len(banners) == 1:
             owner = banners[0].class_text("cb-name")
         reward = card.class_text("drop-name")
         if owner and reward:
-            by_campaign.setdefault(normalize(owner), []).append(display_text(reward))
+            by_campaign.setdefault(normalize(owner), []).append((display_text(reward), watch_minutes(card.class_text("drop-time"))))
 
     items: list[Item] = []
     for banner in banners:
         title = display_text(banner.class_text("cb-name"))
         if re.search(r"\b(?:expired|upcoming)\b", banner.class_text("cb-badge"), flags=re.I):
             continue
-        rewards = by_campaign.get(normalize(title), [])
+        details = by_campaign.get(normalize(title), [])
+        rewards = [name for name, _ in details]
         if not title or not rewards:
             raise ValueError("Campaign card is missing its title or matching Viewer rewards")
         start, end, remaining = _banner_schedule(banner)
         timer = next(iter(banner.by_class("cb-timer")), None)
         if timer and timer.attrs.get("data-end-ts"):
             end_at = datetime.fromtimestamp(int(timer.attrs["data-end-ts"]) / 1000, timezone.utc)
+            if not stable_schedule_value(end):
+                date = end_at.astimezone(MONITOR_TIMEZONE)
+                end = f"{date:%B} {date.day}, {date.year}"
             minutes_left = int((end_at - datetime.now(timezone.utc)).total_seconds() / 60)
             if minutes_left < 0:
                 continue
@@ -684,7 +741,7 @@ def _parse_campaign_cards(source: Source, document: str) -> list[Item] | None:
                     and "dropid=" in node.attrs["href"].lower()), TWITCH_OVERWATCH_CATEGORY_URL)
         item = item_for(source, title, url, banner.text(), banner.text(), key_suffix=f"active-campaign:{title}")
         items.append(replace(item, start=start, end=end, remaining=remaining,
-                             rewards=_collapse_repeated_reward_sequence(tuple(rewards))))
+                             rewards=tuple(rewards), reward_details=tuple(details)))
     return items
 
 
@@ -780,7 +837,7 @@ def parse_snapshot_html(source: Source, document: str) -> list[Item]:
             return campaign_items
     if source.name == "Overwatch Esports Rewards 页面":
         section_items = parse_reward_sections(source, text)
-        return section_items
+        return _complete_official_reward_cards(document, section_items)
     # Keep the message useful without sending the whole page to Discord.
     normalized = normalize(text)
     positions = [normalized.find(word) for word in DROP_WORDS if normalized.find(word) >= 0]
@@ -994,6 +1051,11 @@ def _group_match_score(group: list[Item], item: Item) -> int:
     # dated sections on the official Rewards page from being glued together.
     if any(existing.source == item.source for existing in group):
         return -1
+    combined = [*group, item]
+    official = next((entry for entry in combined if entry.source == SOURCES[1].name), None)
+    app = next((entry for entry in combined if entry.source == SOURCES[0].name), None)
+    if _verify_reward_sources(official, app) == "matched":
+        return 110
 
     item_rewards = _reward_keys(item)
     group_rewards = set().union(*(_reward_keys(existing) for existing in group))
@@ -1028,6 +1090,46 @@ def _group_match_score(group: list[Item], item: Item) -> int:
     if len(overlap) >= 2 and len(overlap) / min(len(item_rewards), len(group_rewards)) >= 0.5:
         return 40
     return 0
+
+
+def _verify_reward_sources(official: Item | None, app: Item | None) -> str:
+    if not official or not app:
+        return "missing-source"
+    starts = [_calendar_date(item.start) for item in (official, app)]
+    ends = [_calendar_date(item.end) for item in (official, app)]
+    if not all(starts + ends):
+        return "incomplete-dates"
+    if abs((starts[0] - starts[1]).days) > 1 or abs((ends[0] - ends[1]).days) > 1:
+        return "date-conflict"
+    titles = [_event_title(item.title) for item in (official, app)]
+    day_numbers = [re.search(r"\bday\s*(\d+)", title) for title in titles]
+    if all(day_numbers) and day_numbers[0][1] != day_numbers[1][1]:
+        return "event-conflict"
+    tokens = [set(re.sub(r"\bgroups\b", "group", title).split()) for title in titles]
+    if titles[0] != titles[1] and len(tokens[0] & tokens[1]) < 2:
+        return "event-conflict"
+    left, right = list(official.reward_details), list(app.reward_details)
+    if not left or len(left) != len(right) or len(left) != len(official.rewards) or len(right) != len(app.rewards):
+        return "incomplete-rewards"
+    used: set[int] = set()
+    def name_key(value: str) -> str:
+        value = re.sub(r"^\d+\s+", "", reward_key(value))
+        return re.sub(r"[\W_]+", "", value)
+    for name, minutes in right:
+        candidates = [(i, official_name) for i, (official_name, required) in enumerate(left)
+                      if i not in used and required == minutes and minutes > 0]
+        exact = [(i, full_name) for i, full_name in candidates if name_key(name) == name_key(full_name)]
+        if exact:
+            candidates = exact[:1]
+        if len(candidates) != 1:
+            return "watch-time-conflict"
+        index, full_name = candidates[0]
+        a, b = name_key(name), name_key(full_name)
+        placeholder = bool(re.search(r"\bdrop\s*\d+\s*$", name, flags=re.I))
+        if a != b and not (min(len(a), len(b)) >= 12 and (a.startswith(b) or b.startswith(a))) and not placeholder:
+            return "reward-conflict"
+        used.add(index)
+    return "matched"
 
 
 def _synthesize_group(items: list[Item]) -> Item:
@@ -1083,6 +1185,8 @@ def _synthesize_group(items: list[Item]) -> Item:
         source_refs=tuple(source_refs),
         campaign_keys=tuple(dict.fromkeys(key for item in items for key in (item.key, *item.campaign_keys))),
         campaign_titles=tuple(dict.fromkeys(title for item in items for title in (item.title, *item.campaign_titles))),
+        reward_details=official.reward_details if official else canonical.reward_details,
+        verification=_verify_reward_sources(official, twitchdrops),
     )
 
 
@@ -1269,10 +1373,15 @@ def build_discord_payload(item: Item) -> dict[str, Any]:
     source_urls = {source_url for _, source_url in refs}
     campaign_reference = f"[{item.title}]({item.url})" if item.url not in source_urls else f"**{item.title}**"
     reward_counts = Counter(item.rewards)
-    reward_lines = "\n".join(
-        f"• {display_text(reward)}{f' x{count}' if count > 1 else ''}"
-        for reward, count in reward_counts.items()
-    ) or "• See campaign details"
+    def duration_label(minutes: int) -> str:
+        hours, rest = divmod(minutes, 60)
+        return " ".join(part for part in (f"{hours}h" if hours else "", f"{rest}m" if rest else "") if part)
+    reward_lines = []
+    for reward, count in reward_counts.items():
+        times = [duration_label(minutes) for name, minutes in item.reward_details if name == reward and minutes > 0]
+        suffix = " — Watch " + " / ".join(times) if times else ""
+        reward_lines.append(f"• {display_text(reward)}{f' x{count}' if count > 1 else ''}{suffix}")
+    reward_lines = "\n".join(reward_lines) or "• See campaign details"
     remaining_line = f"\n⏱ **Time left:** {display_text(item.remaining)}" if item.remaining else ""
     return {
         "username": "OW2 Twitch Drops Monitor",
@@ -1294,6 +1403,8 @@ def build_discord_payload(item: Item) -> dict[str, Any]:
 
 
 def post_discord(item: Item, dry_run: bool = False) -> None:
+    if item.verification != "matched":
+        raise RuntimeError("活动尚未通过 TwitchDrops.app 与官方 Rewards 的逐项交叉核验")
     payload = build_discord_payload(item)
     if dry_run:
         preview = json.dumps(payload, ensure_ascii=False, indent=2)
@@ -1366,6 +1477,9 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
 
     changed: list[Item] = []
     for item in collected:
+        if item.verification != "matched":
+            print(f"[hold] {item.title}: 双来源核验未通过 ({item.verification})")
+            continue
         if any(_event_matches(record, item) for record in events.values()):
             _remember_event(events, item)
             continue
