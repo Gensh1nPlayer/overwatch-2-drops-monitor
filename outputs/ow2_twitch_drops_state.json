@@ -1,18 +1,98 @@
 {
-  "updated_at": "2026-10-29T11:07:12+00:00",
+  "updated_at": "2026-10-29T18:32:23+00:00",
   "items": {
+    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371": {
+      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
+      "source": "Overwatch Esports Rewards 页面",
+      "title": "2026 OWCS Stage 3 Playoffs Rewards (10/30 - 11/22)",
+      "url": "https://esports.overwatch.com/en-us/rewards",
+      "summary": "2026 OWCS Stage 3 Playoffs Rewards (10/30 - 11/22) Tune in to the Stage 3 Playoffs to earn the following Rewards: Candlelit Spray Watch 1 Hour Purrfect Evening Spray Watch 2 Hours Sophisticated Sparklers Spray Watch 3 Hours Esports Loot Box Watch 4 Hours Bua and Palak's Lanterns Spray Watch 6 Hours Lantern-Lit Night Name Card Watch 8 Hours OWCS Home Sombra Skin Watch 10 Hours OWCS Away Sombra Skin Watch 12 Hours Esports Loot Box Watch 14 Hours Esports Loot Box Watch 15 Hours",
+      "fingerprint": "a262f0226afa61d4981bfab126f267edca7e385ecb5517437abc99e03bdd6ed2",
+      "official": true,
+      "detected_at": "2026-10-29T18:32:06+00:00",
+      "start": "October 30, 2026",
+      "end": "November 22, 2026",
+      "remaining": "",
+      "rewards": [
+        "Candlelit Spray",
+        "Purrfect Evening Spray",
+        "Sophisticated Sparklers Spray",
+        "Esports Loot Box",
+        "Bua and Palak's Lanterns Spray",
+        "Lantern-Lit Night Name Card",
+        "OWCS Home Sombra Skin",
+        "OWCS Away Sombra Skin",
+        "Esports Loot Box",
+        "Esports Loot Box"
+      ],
+      "source_refs": [
+        [
+          "Overwatch Esports Rewards 页面",
+          "https://esports.overwatch.com/en-us/rewards"
+        ]
+      ],
+      "campaign_keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371"
+      ],
+      "campaign_titles": [
+        "2026 OWCS Stage 3 Playoffs Rewards (10/30 - 11/22)"
+      ],
+      "reward_details": [
+        [
+          "Candlelit Spray",
+          60
+        ],
+        [
+          "Purrfect Evening Spray",
+          120
+        ],
+        [
+          "Sophisticated Sparklers Spray",
+          180
+        ],
+        [
+          "Esports Loot Box",
+          240
+        ],
+        [
+          "Bua and Palak's Lanterns Spray",
+          360
+        ],
+        [
+          "Lantern-Lit Night Name Card",
+          480
+        ],
+        [
+          "OWCS Home Sombra Skin",
+          600
+        ],
+        [
+          "OWCS Away Sombra Skin",
+          720
+        ],
+        [
+          "Esports Loot Box",
+          840
+        ],
+        [
+          "Esports Loot Box",
+          900
+        ]
+      ],
+      "verification": "official-only"
+    },
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd",
       "source": "TwitchDrops.app",
       "title": "Reign of Talon S5 Launch",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Launch Link Account ↗ Blizzard · Oct 6 – Nov 3 ⏱ Channels: All Channels Something wicked this way comes… Feed your hunger in Reign of Talon: Season 5 - A Grim Doctrine! Celebrate the launch of Season 5 with your favorite streamers, and earn cosmetics to close the penultimate chapter of the Reign of Talon!",
-      "fingerprint": "f447082dd93a77135ec5574c01aed84b0f02163a4eaf8f710b42c3fb247af7d7",
+      "fingerprint": "e5f598f54e6777c508346be0bd382966560c4ec92588eed13b9130e453b677fc",
       "official": false,
-      "detected_at": "2026-10-29T11:07:11+00:00",
+      "detected_at": "2026-10-29T18:32:05+00:00",
       "start": "October 6, 2026",
       "end": "November 3, 2026",
-      "remaining": "4d 20h 52m",
+      "remaining": "4d 13h 27m",
       "rewards": [
         "Heroes of Heart Avatar",
         "Hollow Hearts Avatar",
@@ -91,6 +171,20 @@
       "end": "November 3, 2026",
       "recorded_at": "2026-10-25T00:07:32+00:00",
       "status": "migrated"
+    },
+    "3e143b366d5155d42a4dc29cfc3cbefa9250294cc955d7745c0315f36889a0e9": {
+      "title": "2026 OWCS Stage 3 Playoffs Rewards (10/30 - 11/22)",
+      "keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371"
+      ],
+      "titles": [
+        "owcs stage 3 playoffs"
+      ],
+      "campaign_ids": [],
+      "start": "October 30, 2026",
+      "end": "November 22, 2026",
+      "recorded_at": "2026-10-29T18:32:23+00:00",
+      "status": "sent"
     }
   },
   "notification_policy": "once-per-event-v1"
