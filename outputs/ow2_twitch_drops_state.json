@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-03T03:43:28+00:00",
+  "updated_at": "2026-11-03T11:00:25+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
@@ -7,12 +7,12 @@
       "title": "OWCS Stage 3 Playoffs",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "OWCS Stage 3 Playoffs Link Account ↗ Blizzard · Oct 30 – Nov 23 ⏱ Channels: ow_esports, OW_ESPORTS_JP Celebrate the OWCS Stage 3 Playoffs with special viewer rewards! Watch 1 hour to get the Candlelit Satya Spray, 2 hours to get the Purrfect Evening Spray, 3 hours to get the Sophisticated Sparklers Spray, 4 hours to get an Esports Loot Box, 6 hours to get the Bua and Palak's Lanterns Spray, 8 hours to get the Lantern-Lit Night Name Card, 10 hours to get the OWCS Home Sombra Skin, 12 hours to get the OWCS Away Sombra Skin, 14 hours to get an Esports Loot Box and 15 hours to get an Esports Loot Box",
-      "fingerprint": "cab0a42f71c23ae9e5ca99f57d9d1568ed1195c9b2c7182f77d5f856697df4cf",
+      "fingerprint": "9d3f9413cbf2a7735182e4988be52f94fcc26930431399e00896405681d9971a",
       "official": true,
-      "detected_at": "2026-11-03T03:43:27+00:00",
+      "detected_at": "2026-11-03T11:00:24+00:00",
       "start": "October 30, 2026",
       "end": "November 22, 2026",
-      "remaining": "20d 4h 16m",
+      "remaining": "19d 20h 59m",
       "rewards": [
         "Candlelit Spray",
         "Purrfect Evening Spray",
@@ -86,66 +86,6 @@
         ]
       ],
       "verification": "reconciled"
-    },
-    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd": {
-      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd",
-      "source": "TwitchDrops.app",
-      "title": "Reign of Talon S5 Launch",
-      "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Reign of Talon S5 Launch Ending Today Link Account ↗ Blizzard · Oct 6 – Nov 3 ⏱ Channels: All Channels Something wicked this way comes… Feed your hunger in Reign of Talon: Season 5 - A Grim Doctrine! Celebrate the launch of Season 5 with your favorite streamers, and earn cosmetics to close the penultimate chapter of the Reign of Talon!",
-      "fingerprint": "0eac64cbf9af6d67afc132975519c1257723eefa423704925d42be5d82ca7973",
-      "official": false,
-      "detected_at": "2026-11-03T03:43:27+00:00",
-      "start": "October 6, 2026",
-      "end": "November 3, 2026",
-      "remaining": "4h 16m",
-      "rewards": [
-        "Heroes of Heart Avatar",
-        "Hollow Hearts Avatar",
-        "Hollow Hearts Spray",
-        "RoT Lootbox",
-        "Heroes of Heart Spray",
-        "RoT Epic Lootbox"
-      ],
-      "source_refs": [
-        [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ]
-      ],
-      "campaign_keys": [
-        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|e8d20402a2cd"
-      ],
-      "campaign_titles": [
-        "Reign of Talon S5 Launch"
-      ],
-      "reward_details": [
-        [
-          "Heroes of Heart Avatar",
-          30
-        ],
-        [
-          "Hollow Hearts Avatar",
-          60
-        ],
-        [
-          "Hollow Hearts Spray",
-          180
-        ],
-        [
-          "RoT Lootbox",
-          360
-        ],
-        [
-          "Heroes of Heart Spray",
-          600
-        ],
-        [
-          "RoT Epic Lootbox",
-          900
-        ]
-      ],
-      "verification": "twitch-only"
     }
   },
   "notified_events": {
