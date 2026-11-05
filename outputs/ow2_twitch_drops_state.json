@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-11-05T12:45:42+00:00",
+  "updated_at": "2026-11-05T20:04:03+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
       "source": "TwitchDrops.app",
       "title": "OWCS Stage 3 Playoffs",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "OWCS Stage 3 Playoffs Link Account ↗ Blizzard · Oct 30 – Nov 23 ⏱ Channels: ow_esports_th, teetawatv3, ta1yo_tv, August, Emongg + 6 more, CommanderX, AngrodTralari, Unter, mL7support, Warn, メルトンめるとん Celebrate the OWCS Stage 3 Playoffs with special viewer rewards! Watch 1 hour to get the Candlelit Satya Spray, 2 hours to get the Purrfect Evening Spray, 3 hours to get the Sophisticated Sparklers Spray, 4 hours to get an Esports Loot Box, 6 hours to get the Bua and Palak's Lanterns Spray, 8 hours to get the Lantern-Lit Night Name Card, 10 hours to get the OWCS Home Sombra Skin, 12 hours to get the OWCS Away Sombra Skin, 14 hours to get an Esports Loot Box and 15 hours to get an Esports Loot Box",
-      "fingerprint": "847f951c61e32b1006b115cee5b8c045ed30b4e9f0eebf9c11d341d47a6913f8",
+      "summary": "OWCS Stage 3 Playoffs Link Account ↗ Blizzard · Oct 30 – Nov 23 ⏱ Channels: ow_esports_th Celebrate the OWCS Stage 3 Playoffs with special viewer rewards! Watch 1 hour to get the Candlelit Satya Spray, 2 hours to get the Purrfect Evening Spray, 3 hours to get the Sophisticated Sparklers Spray, 4 hours to get an Esports Loot Box, 6 hours to get the Bua and Palak's Lanterns Spray, 8 hours to get the Lantern-Lit Night Name Card, 10 hours to get the OWCS Home Sombra Skin, 12 hours to get the OWCS Away Sombra Skin, 14 hours to get an Esports Loot Box and 15 hours to get an Esports Loot Box",
+      "fingerprint": "e5230d7535df5b024726b1beca9296b15fc5808c9e321cfecf69d2df4d14a7cc",
       "official": true,
-      "detected_at": "2026-11-05T12:45:41+00:00",
+      "detected_at": "2026-11-05T20:04:03+00:00",
       "start": "October 30, 2026",
       "end": "November 22, 2026",
-      "remaining": "17d 19h 14m",
+      "remaining": "17d 11h 55m",
       "rewards": [
         "Candlelit Spray",
         "Purrfect Evening Spray",
@@ -22,6 +22,15 @@
         "Lantern-Lit Night Name Card",
         "OWCS Home Sombra Skin",
         "OWCS Away Sombra Skin",
+        "Esports Loot Box",
+        "Esports Loot Box",
+        "A+ Icon",
+        "Pachizuki Mascot Spray",
+        "Pachiriko Mascot Spray",
+        "Esports Loot Box",
+        "Overwatch Collegiate 2026 Icon",
+        "Zero-grav Studying Spray",
+        "Pachimarchives Name Card",
         "Esports Loot Box",
         "Esports Loot Box"
       ],
@@ -83,6 +92,42 @@
         [
           "Esports Loot Box",
           900
+        ],
+        [
+          "A+ Icon",
+          60
+        ],
+        [
+          "Pachizuki Mascot Spray",
+          120
+        ],
+        [
+          "Pachiriko Mascot Spray",
+          180
+        ],
+        [
+          "Esports Loot Box",
+          300
+        ],
+        [
+          "Overwatch Collegiate 2026 Icon",
+          30
+        ],
+        [
+          "Zero-grav Studying Spray",
+          60
+        ],
+        [
+          "Pachimarchives Name Card",
+          120
+        ],
+        [
+          "Esports Loot Box",
+          180
+        ],
+        [
+          "Esports Loot Box",
+          300
         ]
       ],
       "verification": "reconciled"
@@ -93,12 +138,12 @@
       "title": "Reign of Talon S5 Mid",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Mid Link Account ↗ Blizzard · Nov 3 – Dec 1 ⏱ Channels: All Channels Celebrate the conclusion of the Reign of Talon narrative arc with your favorite Overwatch Twitch streamers!",
-      "fingerprint": "1c1c27a80cd3bf356f9a00a48de9df9ddeb58761834f3b37adab813b978660df",
+      "fingerprint": "77ca83185c92c7363b63ed0809db18ebf8a7806789076d2d288d8157c1a8c357",
       "official": false,
-      "detected_at": "2026-11-05T12:45:41+00:00",
+      "detected_at": "2026-11-05T20:04:03+00:00",
       "start": "November 3, 2026",
       "end": "December 1, 2026",
-      "remaining": "25d 19h 13m",
+      "remaining": "25d 11h 54m",
       "rewards": [
         "River Spray",
         "Lounging Fika Spray",
