@@ -1,43 +1,60 @@
 {
-  "updated_at": "2026-11-12T20:04:25+00:00",
+  "updated_at": "2026-11-13T00:42:26+00:00",
   "items": {
-    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|b8fc46916de4": {
-      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|b8fc46916de4",
+    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371": {
+      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
       "source": "TwitchDrops.app",
       "title": "OWCS Stage 3 Playoffs",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "OWCS Stage 3 Playoffs Link Account ↗ Blizzard · Oct 30 – Nov 23 ⏱ Channels: hadi_ow, iddqd, Rakattack, AVRL, franciscoow + 23 more, teetawatv3, ow_esports, Nitrao, ta1yo_tv, ZBRA, Tommathan, chosen_ow, 6Cyx, ProfoundRice, August, Emongg, CommanderX, AngrodTralari, HammerKick, Unter, KarQ, owBRAIN, mL7support, Poko, Warn, メルトンめるとん, OW_ESPORTS_JP, 天羽衣_ななしいんく Celebrate the OWCS Stage 3 Playoffs with special viewer rewards! Watch 1 hour to get the Candlelit Satya Spray, 2 hours to get the Purrfect Evening Spray, 3 hours to get the Sophisticated Sparklers Spray, 4 hours to get an Esports Loot Box, 6 hours to get the Bua and Palak's Lanterns Spray, 8 hours to get the Lantern-Lit Night Name Card, 10 hours to get the OWCS Home Sombra Skin, 12 hours to get the OWCS Away Sombra Skin, 14 hours to get an Esports Loot Box and 15 hours to get an Esports Loot Box",
-      "fingerprint": "57923c5c7a35b5f845a0328895b44bfaee6fc0ba75820196a5d19cfc26cf9b29",
-      "official": false,
-      "detected_at": "2026-11-12T20:04:24+00:00",
+      "fingerprint": "692f91e27a4e2a7b52421d6d0cf30d03b84b59db68bd25e0c4f1e0a0bfc2e66b",
+      "official": true,
+      "detected_at": "2026-11-13T00:42:25+00:00",
       "start": "October 30, 2026",
-      "end": "November 23, 2026",
-      "remaining": "10d 11h 55m",
+      "end": "November 22, 2026",
+      "remaining": "10d 7h 17m",
       "rewards": [
-        "Candlelit Satya Spray",
+        "Candlelit Spray",
         "Purrfect Evening Spray",
-        "Sophisticated Sparklers",
+        "Sophisticated Sparklers Spray",
         "Esports Loot Box",
-        "Bua and Palak's Lanterns",
-        "Lantern-Lit Night NC",
+        "Bua and Palak's Lanterns Spray",
+        "Lantern-Lit Night Name Card",
         "OWCS Home Sombra Skin",
-        "OWCS Away Sombra Skin"
+        "OWCS Away Sombra Skin",
+        "Esports Loot Box",
+        "Esports Loot Box",
+        "A+ Icon",
+        "Pachizuki Mascot Spray",
+        "Pachiriko Mascot Spray",
+        "Esports Loot Box",
+        "Overwatch Collegiate 2026 Icon",
+        "Zero-grav Studying Spray",
+        "Pachimarchives Name Card",
+        "Esports Loot Box",
+        "Esports Loot Box"
       ],
       "source_refs": [
         [
           "TwitchDrops.app",
           "https://twitchdrops.app/game/overwatch-2"
+        ],
+        [
+          "Overwatch Esports Rewards 页面",
+          "https://esports.overwatch.com/en-us/rewards"
         ]
       ],
       "campaign_keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
         "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|b8fc46916de4"
       ],
       "campaign_titles": [
+        "2026 OWCS Stage 3 Playoffs Rewards (10/30 - 11/22)",
         "OWCS Stage 3 Playoffs"
       ],
       "reward_details": [
         [
-          "Candlelit Satya Spray",
+          "Candlelit Spray",
           60
         ],
         [
@@ -45,7 +62,7 @@
           120
         ],
         [
-          "Sophisticated Sparklers",
+          "Sophisticated Sparklers Spray",
           180
         ],
         [
@@ -53,11 +70,11 @@
           240
         ],
         [
-          "Bua and Palak's Lanterns",
+          "Bua and Palak's Lanterns Spray",
           360
         ],
         [
-          "Lantern-Lit Night NC",
+          "Lantern-Lit Night Name Card",
           480
         ],
         [
@@ -67,9 +84,53 @@
         [
           "OWCS Away Sombra Skin",
           720
+        ],
+        [
+          "Esports Loot Box",
+          840
+        ],
+        [
+          "Esports Loot Box",
+          900
+        ],
+        [
+          "A+ Icon",
+          60
+        ],
+        [
+          "Pachizuki Mascot Spray",
+          120
+        ],
+        [
+          "Pachiriko Mascot Spray",
+          180
+        ],
+        [
+          "Esports Loot Box",
+          300
+        ],
+        [
+          "Overwatch Collegiate 2026 Icon",
+          30
+        ],
+        [
+          "Zero-grav Studying Spray",
+          60
+        ],
+        [
+          "Pachimarchives Name Card",
+          120
+        ],
+        [
+          "Esports Loot Box",
+          180
+        ],
+        [
+          "Esports Loot Box",
+          300
         ]
       ],
-      "verification": "twitch-only"
+      "verification": "reconciled"
     },
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|89ea7af6d7ff": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|89ea7af6d7ff",
@@ -77,12 +138,12 @@
       "title": "Reign of Talon S5 Mid",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Mid Link Account ↗ Blizzard · Nov 3 – Dec 1 ⏱ Channels: All Channels Celebrate the conclusion of the Reign of Talon narrative arc with your favorite Overwatch Twitch streamers!",
-      "fingerprint": "dbf8f2438669528670d99548dcf25d790776cada166db3e6e273961fa363f5ab",
+      "fingerprint": "38827cd8f2111c73904f338c9fb8c82e31dd5c3d60f4bf825d68326fada740f5",
       "official": false,
-      "detected_at": "2026-11-12T20:04:24+00:00",
+      "detected_at": "2026-11-13T00:42:25+00:00",
       "start": "November 3, 2026",
       "end": "December 1, 2026",
-      "remaining": "18d 11h 54m",
+      "remaining": "18d 7h 16m",
       "rewards": [
         "River Spray",
         "Lounging Fika Spray",
