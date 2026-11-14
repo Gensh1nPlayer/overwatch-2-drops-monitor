@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-14T10:38:07+00:00",
+  "updated_at": "2026-11-14T16:44:02+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
@@ -7,12 +7,12 @@
       "title": "OWCS Stage 3 Playoffs",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "OWCS Stage 3 Playoffs Link Account ↗ Blizzard · Oct 30 – Nov 23 ⏱ Channels: ow_esports, OW_ESPORTS_JP Celebrate the OWCS Stage 3 Playoffs with special viewer rewards! Watch 1 hour to get the Candlelit Satya Spray, 2 hours to get the Purrfect Evening Spray, 3 hours to get the Sophisticated Sparklers Spray, 4 hours to get an Esports Loot Box, 6 hours to get the Bua and Palak's Lanterns Spray, 8 hours to get the Lantern-Lit Night Name Card, 10 hours to get the OWCS Home Sombra Skin, 12 hours to get the OWCS Away Sombra Skin, 14 hours to get an Esports Loot Box and 15 hours to get an Esports Loot Box",
-      "fingerprint": "9d6061dbc1900797ecd53e61c290640475b1cec019f8d027237d4b4157885695",
+      "fingerprint": "06750d82dc57381f4e72772be211f02860c7eafa03508d8a5f5a93fed3448509",
       "official": true,
-      "detected_at": "2026-11-14T10:38:06+00:00",
+      "detected_at": "2026-11-14T16:44:01+00:00",
       "start": "October 30, 2026",
       "end": "November 22, 2026",
-      "remaining": "8d 21h 21m",
+      "remaining": "8d 15h 15m",
       "rewards": [
         "Candlelit Spray",
         "Purrfect Evening Spray",
@@ -138,12 +138,12 @@
       "title": "Reign of Talon S5 Mid",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Mid Link Account ↗ Blizzard · Nov 3 – Dec 1 ⏱ Channels: All Channels Celebrate the conclusion of the Reign of Talon narrative arc with your favorite Overwatch Twitch streamers!",
-      "fingerprint": "a79fac27b7f18039a11f1f112ddc6e37ad7f7b8d5ccee5c9c16415c5eb2e80f7",
+      "fingerprint": "b9114c362e862ccb50344d044a4a05eb061c7a6aa351a06fe35ecfc97705c7fd",
       "official": false,
-      "detected_at": "2026-11-14T10:38:06+00:00",
+      "detected_at": "2026-11-14T16:44:01+00:00",
       "start": "November 3, 2026",
       "end": "December 1, 2026",
-      "remaining": "16d 21h 20m",
+      "remaining": "16d 15h 14m",
       "rewards": [
         "River Spray",
         "Lounging Fika Spray",
