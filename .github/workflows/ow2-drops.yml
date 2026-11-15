@@ -2,9 +2,12 @@ name: Overwatch 2 Twitch Drops Monitor
 
 on:
   schedule:
-    # Every 90 minutes, staggered away from the top of the hour (UTC)
-    - cron: "17 0-23/3 * * *"
-    - cron: "47 1-23/3 * * *"
+    # Every 45 minutes, staggered away from the top of the hour (UTC):
+    # 00:07, 00:52, 01:37, 02:22, 03:07, ... (four runs per three hours)
+    - cron: "7 */3 * * *"
+    - cron: "52 */3 * * *"
+    - cron: "37 1-23/3 * * *"
+    - cron: "22 2-23/3 * * *"
 
   workflow_dispatch:
     inputs:
@@ -24,13 +27,14 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -52,6 +56,9 @@ jobs:
           python outputs/ow2_twitch_drops_monitor.py $ARGS
 
       - name: Save monitoring state
+        # Save even when the monitor step fails (e.g. Discord down), so events that
+        # were delivered are never re-sent and the failure still marks the run red.
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -62,5 +69,6 @@ jobs:
             echo "No state changes to commit."
           else
             git commit -m "chore: update Overwatch Drops monitor state"
+            git pull --rebase
             git push
           fi

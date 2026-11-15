@@ -33,6 +33,12 @@ MAX_DESCRIPTION = 1800
 MAX_TITLE = 240
 TWITCH_OVERWATCH_CATEGORY_URL = "https://www.twitch.tv/directory/category/overwatch-2"
 MONITOR_TIMEZONE = timezone(timedelta(hours=8))
+# Timeliness safeguards: a held event is still announced (marked unverified) after
+# this many hours, and a source failing this long triggers a one-time warning.
+HOLD_GRACE_HOURS = float(os.getenv("HOLD_GRACE_HOURS", "3"))
+SOURCE_ALERT_HOURS = float(os.getenv("SOURCE_ALERT_HOURS", "12"))
+# Verification results meaning the grouped sources are different events.
+SPLIT_ON_CONFLICT = frozenset({"event-conflict", "date-conflict"})
 
 
 @dataclass(frozen=True)
@@ -1263,10 +1269,19 @@ def synthesize_items(items: list[Item]) -> list[Item]:
             groups[best[0]].append(item)
         else:
             groups.append([item])
+    merged_items: list[Item] = []
+    for group in groups:
+        merged = _synthesize_group(group)
+        if len(group) > 1 and merged.verification in SPLIT_ON_CONFLICT:
+            # The sources describe different events. Announce each on its own instead
+            # of holding a mixed item (wrong dates/rewards) that can never be verified.
+            merged_items.extend(_synthesize_group([member]) for member in group)
+        else:
+            merged_items.append(merged)
     return [
         merged
-        for group in groups
-        if _is_current_campaign(merged := _synthesize_group(group)) and _is_actionable_campaign(merged)
+        for merged in merged_items
+        if _is_current_campaign(merged) and _is_actionable_campaign(merged)
     ]
 
 
@@ -1390,12 +1405,14 @@ def _remember_event(events: dict[str, Any], item: Item, status: str = "sent") ->
     return event_id
 
 
-def save_state(path: Path, items: dict[str, Item], notified_events: dict[str, Any] | None = None) -> None:
+def save_state(path: Path, items: dict[str, Item], notified_events: dict[str, Any] | None = None,
+               **extra: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"updated_at": utc_now(), "items": {key: asdict(item) for key, item in items.items()}}
     if notified_events is not None:
         payload["notified_events"] = notified_events
         payload["notification_policy"] = "once-per-event-v1"
+    payload.update(extra)
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(path)
@@ -1410,7 +1427,17 @@ def webhook_url() -> str:
     return value
 
 
-def build_discord_payload(item: Item) -> dict[str, Any]:
+def _hours_since(timestamp: object) -> float:
+    try:
+        then = datetime.fromisoformat(str(timestamp).replace("Z", "+00:00"))
+    except ValueError:
+        return 0.0
+    if then.tzinfo is None:
+        then = then.replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - then).total_seconds() / 3600
+
+
+def build_discord_payload(item: Item, unverified: bool = False) -> dict[str, Any]:
     start = item.start or "Not specified"
     end = item.end or "Not specified"
     refs = item.source_refs or ((item.source, SOURCE_URLS.get(item.source, "")),)
@@ -1432,6 +1459,11 @@ def build_discord_payload(item: Item) -> dict[str, Any]:
         reward_lines.append(f"• {display_text(reward)}{f' x{count}' if count > 1 else ''}{suffix}")
     reward_lines = "\n".join(reward_lines) or "• See campaign details"
     remaining_line = f"\n⏱ **Time left:** {display_text(item.remaining)}" if item.remaining else ""
+    warning = (
+        "⚠️ **Unverified:** the sources do not fully agree yet "
+        f"({item.verification}). Check the campaign page for exact rewards.\n\n"
+        if unverified else ""
+    )
     return {
         "username": "OW2 Twitch Drops Monitor",
         "allowed_mentions": {"parse": []},
@@ -1439,7 +1471,7 @@ def build_discord_payload(item: Item) -> dict[str, Any]:
             {
                 "title": "Overwatch New Drops Alert",
                 "description": (
-                    f"{campaign_reference}\n"
+                    f"{warning}{campaign_reference}\n"
                     f"\n🟢 **Start:** {start}\n"
                     f"🔴 **Ends:** {end}{remaining_line}\n\n"
                     f"🎁 **Drops:**\n{reward_lines}\n\n"
@@ -1451,10 +1483,22 @@ def build_discord_payload(item: Item) -> dict[str, Any]:
     }
 
 
-def post_discord(item: Item, dry_run: bool = False) -> None:
-    if not _notification_ready(item):
+def post_discord(item: Item, dry_run: bool = False, unverified: bool = False) -> None:
+    if not unverified and not _notification_ready(item):
         raise RuntimeError("活动奖励信息尚不完整，或无法确认各来源对应同一活动")
-    payload = build_discord_payload(item)
+    _send_payload(build_discord_payload(item, unverified=unverified), dry_run)
+
+
+def post_alert(title: str, message: str, dry_run: bool = False) -> None:
+    """Operational notice (e.g. a source that keeps failing) to the same Webhook."""
+    _send_payload({
+        "username": "OW2 Twitch Drops Monitor",
+        "allowed_mentions": {"parse": []},
+        "embeds": [{"title": title, "description": message[:MAX_DESCRIPTION], "color": 0xE74C3C}],
+    }, dry_run)
+
+
+def _send_payload(payload: dict[str, Any], dry_run: bool) -> None:
     if dry_run:
         preview = json.dumps(payload, ensure_ascii=False, indent=2)
         try:
@@ -1524,10 +1568,29 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
         except (TypeError, ValueError):
             continue
 
+    delivery_failed = False
+    raw_held = old_payload.get("held_events")
+    held: dict[str, Any] = raw_held if isinstance(raw_held, dict) else {}
+    seen_held: set[str] = set()
+    unverified_keys: set[str] = set()
     changed: list[Item] = []
     for item in collected:
         if not _notification_ready(item):
-            print(f"[hold] {item.title}: 活动信息待确认 ({item.verification})")
+            record = held.get(item.key)
+            if not isinstance(record, dict):
+                record = held[item.key] = {"title": item.title, "first_seen": utc_now()}
+            record["verification"] = item.verification
+            seen_held.add(item.key)
+            waited = _hours_since(record.get("first_seen"))
+            print(f"[hold] {item.title}: 活动信息待确认 ({item.verification})，已等待 {waited:.1f} 小时")
+            # Timeliness: never hold a live event forever. After the grace period it
+            # is announced once, marked unverified, and then counts as notified.
+            if (waited < HOLD_GRACE_HOURS or not state_initialized
+                    or any(_event_matches(event, item) for event in events.values())
+                    or any(_event_matches(_event_record(pending), item) for pending in changed)):
+                continue
+            unverified_keys.add(item.key)
+            changed.append(item)
             continue
         if item.verification == "reconciled":
             print(f"[reconciled] {item.title}: 已按同一活动的官方完整奖励修正来源差异")
@@ -1546,14 +1609,54 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
     else:
         print(f"[info] 检测到 {len(changed)} 个尚未提醒的新活动")
         for item in changed[:max_notifications]:
+            unverified = item.key in unverified_keys
             try:
-                post_discord(item, dry_run=dry_run)
-                _remember_event(events, item)
-                print(f"[{'preview' if dry_run else 'sent'}] {item.title} -> Discord")
+                if unverified:
+                    post_discord(item, dry_run=dry_run, unverified=True)
+                else:
+                    post_discord(item, dry_run=dry_run)
+                _remember_event(events, item, status="sent-unverified" if unverified else "sent")
+                print(f"[{'preview' if dry_run else 'sent'}] {item.title} -> Discord"
+                      + ("（未完全核实）" if unverified else ""))
             except (HTTPError, URLError, TimeoutError, RuntimeError, OSError) as exc:
+                delivery_failed = True
                 print(f"[warn] Discord 推送失败：{exc}", file=sys.stderr)
         if len(changed) > max_notifications:
             print(f"[warn] 本轮仅推送前 {max_notifications} 条，其余将在下一轮继续处理", file=sys.stderr)
+
+    # Source watchdog: a source that keeps failing silently stops all alerts, so
+    # warn once after SOURCE_ALERT_HOURS and once more when it recovers.
+    raw_failures = old_payload.get("source_failures")
+    failures: dict[str, Any] = raw_failures if isinstance(raw_failures, dict) else {}
+    for source in SOURCES:
+        record = failures.get(source.name)
+        if source.name not in failed_source_names:
+            if isinstance(record, dict) and record.get("alerted"):
+                try:
+                    post_alert("Overwatch Drops Monitor: source recovered",
+                               f"✅ **{source.name}** is reachable again.", dry_run=dry_run)
+                except (HTTPError, URLError, TimeoutError, RuntimeError, OSError) as exc:
+                    delivery_failed = True
+                    print(f"[warn] Discord 推送失败：{exc}", file=sys.stderr)
+                    continue
+            failures.pop(source.name, None)
+            continue
+        if not isinstance(record, dict):
+            record = failures[source.name] = {"since": utc_now(), "alerted": False}
+        error = next((e for e in errors if e.startswith(source.name + ":")), "")
+        record["last_error"] = error[len(source.name) + 1:].strip()[:300]
+        if not record.get("alerted") and _hours_since(record.get("since")) >= SOURCE_ALERT_HOURS:
+            try:
+                post_alert(
+                    "Overwatch Drops Monitor: source unreachable",
+                    f"⚠️ **{source.name}** has failed for {_hours_since(record['since']):.0f}h, so new "
+                    f"Drops may be missed.\nLast error: `{record['last_error'] or 'unknown'}`\n{source.url}",
+                    dry_run=dry_run,
+                )
+                record["alerted"] = True
+            except (HTTPError, URLError, TimeoutError, RuntimeError, OSError) as exc:
+                delivery_failed = True
+                print(f"[warn] Discord 推送失败：{exc}", file=sys.stderr)
 
     if not dry_run:
         persisted: dict[str, Item] = {}
@@ -1568,11 +1671,14 @@ def run_once(state_path: Path, notify_existing: bool, dry_run: bool, max_notific
                 persisted[key] = Item(**previous)
             except (TypeError, ValueError):
                 continue
-        save_state(state_path, persisted, events)
+        held = {key: value for key, value in held.items() if key in seen_held}
+        save_state(state_path, persisted, events, held_events=held, source_failures=failures)
 
     if errors:
         print(f"[warn] 有 {len(errors)} 个来源检查失败；下轮会重试", file=sys.stderr)
-    return 0
+    # A non-zero exit marks the workflow run as failed, so GitHub emails the owner
+    # instead of a broken Webhook looking like a successful run.
+    return 1 if delivery_failed else 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -1608,9 +1714,9 @@ def main(argv: list[str] | None = None) -> int:
     state_path = Path(args.state).expanduser()
 
     while True:
-        run_once(state_path, args.notify_existing, args.dry_run, args.max_notifications)
+        status = run_once(state_path, args.notify_existing, args.dry_run, args.max_notifications)
         if args.once:
-            return 0
+            return status
         print(f"[info] {args.poll_seconds} 秒后再次检查")
         try:
             time.sleep(args.poll_seconds)
@@ -1620,4 +1726,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

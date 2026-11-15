@@ -5,7 +5,9 @@ Monitors public Overwatch 2 Twitch Drops and sends English alerts through a Disc
 
 ## Rules / 规则
 
-- 每 90 分钟检查一次。 / Checks every 90 minutes.
+- 每 45 分钟检查一次。 / Checks every 45 minutes.
+- 来源互相矛盾（不同活动被误配）时拆开分别提醒；信息不完整被暂缓超过 3 小时的活动仍会发送一次，并标注 Unverified。 / Conflicting sources are split and announced separately; an event held for incomplete data for over 3 hours is still announced once, marked Unverified.
+- 某个来源连续失败 12 小时会在 Discord 发一次警告，恢复后再提示一次；Discord 推送失败会让本次运行标记为失败（GitHub 会发邮件）。 / A source failing for 12 hours triggers one Discord warning plus a recovery notice; a failed Discord delivery marks the run as failed so GitHub emails you.
 - 只发布当前正在运行的活动；过滤未来活动和已结束活动。 / Publishes active campaigns only; future and ended campaigns are ignored.
 - 标题和活动链接优先使用 `TwitchDrops.app`。 / Campaign title and link come primarily from `TwitchDrops.app`.
 - Drops 内容和起止时间优先使用 `Overwatch Esports Rewards`。 / Reward names and dates come primarily from `Overwatch Esports Rewards`.
