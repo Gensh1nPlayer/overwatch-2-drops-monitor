@@ -90,6 +90,46 @@ class SourceVerificationTests(unittest.TestCase):
         self.assertEqual(item.rewards, (name,))
         self.assertEqual(item.reward_details, ((name, 60),))
 
+    @staticmethod
+    def _section(heading, *cards):
+        return '<h2>' + heading + '</h2>' + ''.join(
+            '<div><div class="font-bignoodletoooblique">' + name + '</div><div>' + time + '</div></div>'
+            for name, time in cards)
+
+    def test_collegiate_and_single_day_sections_are_split_from_owcs_section(self):
+        document = ('<h1>Overwatch</h1>'
+                    + self._section('2026 OWCS Stage 3 Playoffs Rewards (10/30 - 11/22)',
+                                    ('OWCS Away Sombra Skin', 'Watch 12 Hours'),
+                                    ('Esports Loot Box', 'Watch 15 Hours'))
+                    + self._section('2026 Overwatch Collegiate Homecoming Playoffs Rewards (11/14 - 11/15)',
+                                    ('A+ Icon', 'Watch 1 Hour'), ('Esports Loot Box', 'Watch 5 Hours'))
+                    + self._section('2026 OWCS World Finals Day 3 Rewards (12/4)',
+                                    ('200 Cheer', 'Watch 30 Mins'))
+                    + '<h2>FAQ</h2>')
+        items = monitor.parse_source(monitor.SOURCES[1], document)
+        self.assertEqual([item.rewards for item in items],
+                         [('OWCS Away Sombra Skin', 'Esports Loot Box'), ('A+ Icon', 'Esports Loot Box'),
+                          ('200 Cheer',)])
+        self.assertEqual((items[1].start, items[1].end), ('November 14, 2026', 'November 15, 2026'))
+        self.assertEqual((items[2].start, items[2].end), ('December 4, 2026', 'December 4, 2026'))
+
+    def test_alias_title_is_reconciled_when_auxiliary_rewards_are_official_subset(self):
+        official = replace(self.official, title='2026 Overwatch Collegiate Homecoming Playoffs Rewards (11/14 - 11/15)',
+                           start='November 14, 2026', end='November 15, 2026',
+                           rewards=('A+ Icon', 'Pachizuki Mascot Spray', 'Esports Loot Box'),
+                           reward_details=(('A+ Icon', 60), ('Pachizuki Mascot Spray', 120), ('Esports Loot Box', 300)))
+        app = replace(self.app, title='Collegiate Playoffs', start='November 14, 2026', end='November 16, 2026',
+                      rewards=('A+ Icon', 'Pachizuki Mascot Spray'),
+                      reward_details=(('A+ Icon', 60), ('Pachizuki Mascot Spray', 120)))
+        item = monitor._synthesize_group([official, app])
+        self.assertEqual(item.verification, 'reconciled')
+        self.assertTrue(monitor._notification_ready(item))
+        self.assertEqual(item.reward_details, official.reward_details)
+
+        unknown = replace(app, rewards=('A+ Icon', 'Unlisted Spray'),
+                          reward_details=(('A+ Icon', 60), ('Unlisted Spray', 120)))
+        self.assertFalse(monitor._notification_ready(monitor._synthesize_group([official, unknown])))
+
 
 if __name__ == '__main__':
     unittest.main()

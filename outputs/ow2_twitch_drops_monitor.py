@@ -545,8 +545,13 @@ def parse_reward_sections(source: Source, text: str) -> list[Item]:
     """Split official Rewards pages into separate dated campaign sections."""
     heading_pattern = re.compile(
         r"\b(?:OWWC\s+GROUP\s+STAGE\s+VIEWERSHIP\s+INCENTIVES\s*\([^)]*\)"
-        r"|(?:20\d{2}\s+)?OWCS\b.{0,100}?\bRewards\s*\(\s*"
-        r"\d{1,2}/\d{1,2}\s*[-–—]\s*\d{1,2}/\d{1,2}\s*\))",
+        # OWCS and other Overwatch esports sections (e.g. Collegiate), dated with a
+        # range "(11/14 - 11/15)" or a single day "(12/4)". A heading never spans a
+        # reward's "Watch ..." requirement or the start of another "2026 OWCS ..."
+        # heading, so it cannot swallow previous cards or a preceding page title.
+        r"|(?:20\d{2}\s+)?(?:OWCS|Overwatch)\b"
+        r"(?:(?!\bWatch\b|\bRewards\b|\b20\d{2}\s+(?:OWCS|Overwatch)\b).){0,100}?"
+        r"\bRewards\s*\(\s*\d{1,2}/\d{1,2}(?:\s*[-–—]\s*\d{1,2}/\d{1,2})?\s*\))",
         flags=re.I,
     )
     headings = list(heading_pattern.finditer(text))
@@ -1092,6 +1097,23 @@ def _group_match_score(group: list[Item], item: Item) -> int:
     return 0
 
 
+def _rewards_subset_of_official(official: list[tuple[str, int]], app: list[tuple[str, int]]) -> bool:
+    """True when each auxiliary reward matches a distinct official reward and watch time."""
+    def name_key(value: str) -> str:
+        return re.sub(r"[\W_]+", "", re.sub(r"^\d+\s+", "", reward_key(value)))
+    if not official or not app or len(app) > len(official):
+        return False
+    used: set[int] = set()
+    for name, minutes in app:
+        index = next((i for i, (official_name, required) in enumerate(official)
+                      if i not in used and minutes > 0 and required == minutes
+                      and name_key(official_name) == name_key(name)), None)
+        if index is None:
+            return False
+        used.add(index)
+    return True
+
+
 def _verify_reward_sources(official: Item | None, app: Item | None) -> str:
     primary = official or app
     if primary is None:
@@ -1125,7 +1147,11 @@ def _verify_reward_sources(official: Item | None, app: Item | None) -> str:
         return "date-conflict"
     left, right = list(official.reward_details), list(app.reward_details)
     if not left or len(left) != len(right) or len(left) != len(official.rewards) or len(right) != len(app.rewards):
-        return "reconciled" if same_title else "incomplete-rewards"
+        # The auxiliary list often omits Loot Boxes. When each of its rewards is an
+        # official reward with the same watch time, the official list completes it.
+        if same_title or _rewards_subset_of_official(left, right):
+            return "reconciled"
+        return "incomplete-rewards"
     used: set[int] = set()
     def name_key(value: str) -> str:
         value = re.sub(r"^\d+\s+", "", reward_key(value))
