@@ -1,165 +1,18 @@
 {
-  "updated_at": "2026-11-22T12:01:53+00:00",
+  "updated_at": "2026-11-22T18:00:20+00:00",
   "items": {
-    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371": {
-      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
-      "source": "TwitchDrops.app",
-      "title": "OWCS Stage 3 Playoffs",
-      "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "OWCS Stage 3 Playoffs Ending Today Link Account ↗ Blizzard · Oct 30 – Nov 23 ⏱ Channels: hadi_ow, iddqd, Rakattack, AVRL, franciscoow + 25 more, teetawatv3, ow_esports, Nitrao, ta1yo_tv, ZBRA, Tommathan, chosen_ow, 6Cyx, ProfoundRice, August, Emongg, CommanderX, AngrodTralari, HammerKick, gappo3, Unter, KarQ, owBRAIN, mL7support, Poko, Warn, hoshimi0000, メルトンめるとん, OW_ESPORTS_JP, 天羽衣_ななしいんく Celebrate the OWCS Stage 3 Playoffs with special viewer rewards! Watch 1 hour to get the Candlelit Satya Spray, 2 hours to get the Purrfect Evening Spray, 3 hours to get the Sophisticated Sparklers Spray, 4 hours to get an Esports Loot Box, 6 hours to get the Bua and Palak's Lanterns Spray, 8 hours to get the Lantern-Lit Night Name Card, 10 hours to get the OWCS Home Sombra Skin, 12 hours to get the OWCS Away Sombra Skin, 14 hours to get an Esports Loot Box and 15 hours to get an Esports Loot Box",
-      "fingerprint": "45cb549df54944259bd227be2a016fd8b0579e8214314015627e82184d4de48e",
-      "official": true,
-      "detected_at": "2026-11-22T12:01:53+00:00",
-      "start": "October 30, 2026",
-      "end": "November 22, 2026",
-      "remaining": "19h 58m",
-      "rewards": [
-        "Candlelit Spray",
-        "Purrfect Evening Spray",
-        "Sophisticated Sparklers Spray",
-        "Esports Loot Box",
-        "Bua and Palak's Lanterns Spray",
-        "Lantern-Lit Night Name Card",
-        "OWCS Home Sombra Skin",
-        "OWCS Away Sombra Skin",
-        "Esports Loot Box",
-        "Esports Loot Box"
-      ],
-      "source_refs": [
-        [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ],
-        [
-          "Overwatch Esports Rewards 页面",
-          "https://esports.overwatch.com/en-us/rewards"
-        ]
-      ],
-      "campaign_keys": [
-        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|4ae29688d371",
-        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|b8fc46916de4"
-      ],
-      "campaign_titles": [
-        "2026 OWCS Stage 3 Playoffs Rewards (10/30 - 11/22)",
-        "OWCS Stage 3 Playoffs"
-      ],
-      "reward_details": [
-        [
-          "Candlelit Spray",
-          60
-        ],
-        [
-          "Purrfect Evening Spray",
-          120
-        ],
-        [
-          "Sophisticated Sparklers Spray",
-          180
-        ],
-        [
-          "Esports Loot Box",
-          240
-        ],
-        [
-          "Bua and Palak's Lanterns Spray",
-          360
-        ],
-        [
-          "Lantern-Lit Night Name Card",
-          480
-        ],
-        [
-          "OWCS Home Sombra Skin",
-          600
-        ],
-        [
-          "OWCS Away Sombra Skin",
-          720
-        ],
-        [
-          "Esports Loot Box",
-          840
-        ],
-        [
-          "Esports Loot Box",
-          900
-        ]
-      ],
-      "verification": "reconciled"
-    },
-    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a2ba80b0fc48": {
-      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a2ba80b0fc48",
-      "source": "TwitchDrops.app",
-      "title": "Collegiate Finals",
-      "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Collegiate Finals Ending Today Link Account ↗ Blizzard · Nov 21 – Nov 23 ⏱ Channels: NACEsports Celebrate the start of the Overwatch Collegiate Homecoming Playoffs with special viewer rewards! Watch 30 minutes to get the Overwatch Collegiate 2026 Icon, watch 1 hours Zero-grav Studying Spray, watch 2 hours to get the Pachimarchives Name Card, watch 4 hours to get 1 Esports Loot Box, and watch 5 hours to get 1 Esports Loot Box",
-      "fingerprint": "5169f956ecdba23bbce8c67291d67d72127145ff93e59f07383676e7944c3cf8",
-      "official": true,
-      "detected_at": "2026-11-22T12:01:53+00:00",
-      "start": "November 21, 2026",
-      "end": "November 22, 2026",
-      "remaining": "19h 58m",
-      "rewards": [
-        "Overwatch Collegiate 2026 Icon",
-        "Zero-grav Studying Spray",
-        "Pachimarchives Name Card",
-        "Esports Loot Box",
-        "Esports Loot Box"
-      ],
-      "source_refs": [
-        [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ],
-        [
-          "Overwatch Esports Rewards 页面",
-          "https://esports.overwatch.com/en-us/rewards"
-        ]
-      ],
-      "campaign_keys": [
-        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a2ba80b0fc48",
-        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|3d230e75717b"
-      ],
-      "campaign_titles": [
-        "2026 Overwatch Collegiate Homecoming Finals Rewards (11/21 - 11/22)",
-        "Collegiate Finals"
-      ],
-      "reward_details": [
-        [
-          "Overwatch Collegiate 2026 Icon",
-          30
-        ],
-        [
-          "Zero-grav Studying Spray",
-          60
-        ],
-        [
-          "Pachimarchives Name Card",
-          120
-        ],
-        [
-          "Esports Loot Box",
-          180
-        ],
-        [
-          "Esports Loot Box",
-          300
-        ]
-      ],
-      "verification": "incomplete-rewards"
-    },
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|89ea7af6d7ff": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|89ea7af6d7ff",
       "source": "TwitchDrops.app",
       "title": "Reign of Talon S5 Mid",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5 Mid Link Account ↗ Blizzard · Nov 3 – Dec 1 ⏱ Channels: All Channels Celebrate the conclusion of the Reign of Talon narrative arc with your favorite Overwatch Twitch streamers!",
-      "fingerprint": "62564e78b8a6816f36791bf78b4d59aa16843f54191c452d6ef4cc68ff5f1f76",
+      "fingerprint": "f00c31b2fcf04b4b6cb89d48fa17516a18b2b2dad3545adaf2ce30affe363f54",
       "official": false,
-      "detected_at": "2026-11-22T12:01:53+00:00",
+      "detected_at": "2026-11-22T18:00:19+00:00",
       "start": "November 3, 2026",
       "end": "December 1, 2026",
-      "remaining": "8d 19h 57m",
+      "remaining": "8d 13h 58m",
       "rewards": [
         "River Spray",
         "Lounging Fika Spray",
@@ -300,12 +153,6 @@
     }
   },
   "notification_policy": "once-per-event-v1",
-  "held_events": {
-    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a2ba80b0fc48": {
-      "title": "Collegiate Finals",
-      "first_seen": "2026-11-21T18:06:13+00:00",
-      "verification": "incomplete-rewards"
-    }
-  },
+  "held_events": {},
   "source_failures": {}
 }
