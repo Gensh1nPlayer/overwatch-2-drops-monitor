@@ -1,67 +1,6 @@
 {
-  "updated_at": "2026-12-01T06:11:36+00:00",
-  "items": {
-    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|89ea7af6d7ff": {
-      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|89ea7af6d7ff",
-      "source": "TwitchDrops.app",
-      "title": "Reign of Talon S5 Mid",
-      "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Reign of Talon S5 Mid Ending Today Link Account ↗ Blizzard · Nov 3 – Dec 1 ⏱ Channels: All Channels Celebrate the conclusion of the Reign of Talon narrative arc with your favorite Overwatch Twitch streamers!",
-      "fingerprint": "6bfa8879cc3954e4bb9d1ef93b0ec14603d466fcfbccff057ae8ee5f20c2a09a",
-      "official": false,
-      "detected_at": "2026-12-01T06:11:35+00:00",
-      "start": "November 3, 2026",
-      "end": "December 1, 2026",
-      "remaining": "1h 47m",
-      "rewards": [
-        "River Spray",
-        "Lounging Fika Spray",
-        "Sakura Love Spray",
-        "RoT Lootbox",
-        "Starry Peace Spray",
-        "RoT Epic Lootbox"
-      ],
-      "source_refs": [
-        [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ]
-      ],
-      "campaign_keys": [
-        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|89ea7af6d7ff"
-      ],
-      "campaign_titles": [
-        "Reign of Talon S5 Mid"
-      ],
-      "reward_details": [
-        [
-          "River Spray",
-          30
-        ],
-        [
-          "Lounging Fika Spray",
-          60
-        ],
-        [
-          "Sakura Love Spray",
-          180
-        ],
-        [
-          "RoT Lootbox",
-          360
-        ],
-        [
-          "Starry Peace Spray",
-          600
-        ],
-        [
-          "RoT Epic Lootbox",
-          900
-        ]
-      ],
-      "verification": "twitch-only"
-    }
-  },
+  "updated_at": "2026-12-01T15:55:19+00:00",
+  "items": {},
   "notified_events": {
     "88ba9ce724b64cd0d3e52d35ac412628ad862c81290526849697e3d79803a11a": {
       "title": "OWCS Stage 3 Season",
