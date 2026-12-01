@@ -1,6 +1,97 @@
 {
-  "updated_at": "2026-12-01T15:55:19+00:00",
-  "items": {},
+  "updated_at": "2026-12-01T18:03:20+00:00",
+  "items": {
+    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|98d63905a078": {
+      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|98d63905a078",
+      "source": "Overwatch Esports Rewards 页面",
+      "title": "2026 OWCS World Finals Days 1 & 2 Rewards (12/2 - 12/3)",
+      "url": "https://esports.overwatch.com/en-us/rewards",
+      "summary": "2026 OWCS World Finals Days 1 & 2 Rewards (12/2 - 12/3) Tune in to days 1 & 2 of the Overwatch Champions Series World Finals to earn the following Rewards: 200 Cheer Watch 30 Mins Kapok Bloom Icon Watch 30 Mins 100 Competitive Points Watch 1 Hour Kapok Bloom Spray Watch 2 Hours Guangzhou Lion Dance 2026 Name Card Watch 3 Hours Esports Loot Box Watch 5 Hours 200 Cheer Watch 5.5 Hours Dim Sum Spray Watch 5.5 Hours 100 Competitive Points Watch 6 Hours Dim Sum Name Card Watch 6.5 Hours Har Gow Weapon Charm Watch 7 Hours Esports Loot Box Watch 8 Hours",
+      "fingerprint": "3a18b7980bd415c7376fe3be5f55b4728b3647a0dd8d97b0185b2f14ca3a557a",
+      "official": true,
+      "detected_at": "2026-12-01T18:03:10+00:00",
+      "start": "December 2, 2026",
+      "end": "December 3, 2026",
+      "remaining": "",
+      "rewards": [
+        "200 Cheer",
+        "Kapok Bloom Icon",
+        "100 Competitive Points",
+        "Kapok Bloom Spray",
+        "Guangzhou Lion Dance 2026 Name Card",
+        "Esports Loot Box",
+        "200 Cheer",
+        "Dim Sum Spray",
+        "100 Competitive Points",
+        "Dim Sum Name Card",
+        "Har Gow Weapon Charm",
+        "Esports Loot Box"
+      ],
+      "source_refs": [
+        [
+          "Overwatch Esports Rewards 页面",
+          "https://esports.overwatch.com/en-us/rewards"
+        ]
+      ],
+      "campaign_keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|98d63905a078"
+      ],
+      "campaign_titles": [
+        "2026 OWCS World Finals Days 1 & 2 Rewards (12/2 - 12/3)"
+      ],
+      "reward_details": [
+        [
+          "200 Cheer",
+          30
+        ],
+        [
+          "Kapok Bloom Icon",
+          30
+        ],
+        [
+          "100 Competitive Points",
+          60
+        ],
+        [
+          "Kapok Bloom Spray",
+          120
+        ],
+        [
+          "Guangzhou Lion Dance 2026 Name Card",
+          180
+        ],
+        [
+          "Esports Loot Box",
+          300
+        ],
+        [
+          "200 Cheer",
+          330
+        ],
+        [
+          "Dim Sum Spray",
+          330
+        ],
+        [
+          "100 Competitive Points",
+          360
+        ],
+        [
+          "Dim Sum Name Card",
+          390
+        ],
+        [
+          "Har Gow Weapon Charm",
+          420
+        ],
+        [
+          "Esports Loot Box",
+          480
+        ]
+      ],
+      "verification": "official-only"
+    }
+  },
   "notified_events": {
     "88ba9ce724b64cd0d3e52d35ac412628ad862c81290526849697e3d79803a11a": {
       "title": "OWCS Stage 3 Season",
@@ -88,6 +179,20 @@
       "start": "November 21, 2026",
       "end": "November 22, 2026",
       "recorded_at": "2026-11-20T18:46:45+00:00",
+      "status": "sent"
+    },
+    "b02637b41fa4160ffed3406bdd3ac9ffae5cffdd7af9d706be15620521114350": {
+      "title": "2026 OWCS World Finals Days 1 & 2 Rewards (12/2 - 12/3)",
+      "keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|98d63905a078"
+      ],
+      "titles": [
+        "owcs world finals days 1 2"
+      ],
+      "campaign_ids": [],
+      "start": "December 2, 2026",
+      "end": "December 3, 2026",
+      "recorded_at": "2026-12-01T18:03:20+00:00",
       "status": "sent"
     }
   },
