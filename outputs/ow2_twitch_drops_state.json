@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T22:04:01+00:00",
+  "updated_at": "2026-12-04T22:46:18+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|affd082baf96": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|affd082baf96",
@@ -9,7 +9,7 @@
       "summary": "2026 OWCS World Finals Day 4 Rewards (12/5) Tune in to day 4 of the Overwatch Champions Series World Finals to earn the following Rewards: 200 Cheer Watch 30 Mins OWCS World Finals Guangzhou 2026 Sunset Icon Watch 1 Hour 100 Competitive Points Watch 1.5 Hours OWCS Home Shion Skin Watch 2 Hours OWCS Away Shion Skin Watch 2.5 Hours Esports Loot Box Watch 3 Hours Bao Zai Fan Spray Watch 3.5 Hours Esports Loot Box Watch 4 Hours OWCS World Finals Guangzhou 2026 Sunset Name Card Watch 4.5 Hours Esports Loot Box Watch 5 Hours",
       "fingerprint": "016ea23b2f3c81b986dcc268d19abfd65c15b27afa66401a247526f913e3842b",
       "official": true,
-      "detected_at": "2026-12-04T22:04:00+00:00",
+      "detected_at": "2026-12-04T22:46:18+00:00",
       "start": "December 5, 2026",
       "end": "December 5, 2026",
       "remaining": "",
@@ -87,12 +87,12 @@
       "title": "Reign of Talon S5: Drives",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5: Drives Link Account ↗ Blizzard · Dec 3 – Dec 8 ⏱ Channels: All Channels Close out the end of the Reign of Talon strong with competitive drives! Watch your favorite streamers earn their Drives and earn up to 500 competitive points.",
-      "fingerprint": "c927d885066006e627f5a48a3bd8744903f3d936cc8f3c9f89917da32b750d69",
+      "fingerprint": "795118b59cb7a0be29c898ffc2c0fef6efc23beb68a32ece7e34835b3d8fc526",
       "official": false,
-      "detected_at": "2026-12-04T22:04:00+00:00",
+      "detected_at": "2026-12-04T22:46:17+00:00",
       "start": "December 3, 2026",
       "end": "December 8, 2026",
-      "remaining": "3d 9h 54m",
+      "remaining": "3d 9h 12m",
       "rewards": [
         "100 Comp Points"
       ],
