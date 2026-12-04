@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T18:27:06+00:00",
+  "updated_at": "2026-12-04T03:22:02+00:00",
   "items": {
     "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a9f6927556b3": {
       "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|a9f6927556b3",
@@ -9,7 +9,7 @@
       "summary": "2026 OWCS World Finals Day 3 Rewards (12/4) Tune in to day 3 of the Overwatch Champions Series World Finals to earn the following Rewards: 200 Cheer Watch 30 Mins OWCS World Finals Guangzhou 2026 Day Icon Watch 1 Hour 100 Competitive Points Watch 1.5 Hours OWCS Home Junker Queen Skin Watch 2 Hours OWCS Away Junker Queen Skin Watch 3 Hours OWCS World Finals Guangzhou 2026 Day Name Card Watch 4 Hours Esports Loot Box Watch 5 Hours",
       "fingerprint": "466f4a68f79e84563eb26aa18ffd37e377d9c78fde77f42e32e16046c9886484",
       "official": true,
-      "detected_at": "2026-12-03T18:27:06+00:00",
+      "detected_at": "2026-12-04T03:21:55+00:00",
       "start": "December 4, 2026",
       "end": "December 4, 2026",
       "remaining": "",
@@ -65,6 +65,41 @@
         ]
       ],
       "verification": "official-only"
+    },
+    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038": {
+      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038",
+      "source": "TwitchDrops.app",
+      "title": "Reign of Talon S5: Drives",
+      "url": "https://www.twitch.tv/directory/category/overwatch-2",
+      "summary": "Reign of Talon S5: Drives Link Account ↗ Blizzard · Dec 3 – Dec 8 ⏱ Channels: All Channels Close out the end of the Reign of Talon strong with competitive drives! Watch your favorite streamers earn their Drives and earn up to 500 competitive points.",
+      "fingerprint": "35eff57e0c3539f4b2ad4d9b94e5eab7c3d3ccd587e1f288a700e5ab18272a92",
+      "official": false,
+      "detected_at": "2026-12-04T03:21:55+00:00",
+      "start": "December 3, 2026",
+      "end": "December 8, 2026",
+      "remaining": "4d 4h 37m",
+      "rewards": [
+        "100 Comp Points"
+      ],
+      "source_refs": [
+        [
+          "TwitchDrops.app",
+          "https://twitchdrops.app/game/overwatch-2"
+        ]
+      ],
+      "campaign_keys": [
+        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038"
+      ],
+      "campaign_titles": [
+        "Reign of Talon S5: Drives"
+      ],
+      "reward_details": [
+        [
+          "100 Comp Points",
+          120
+        ]
+      ],
+      "verification": "twitch-only"
     }
   },
   "notified_events": {
@@ -182,6 +217,20 @@
       "start": "December 4, 2026",
       "end": "December 4, 2026",
       "recorded_at": "2026-12-03T17:13:47+00:00",
+      "status": "sent"
+    },
+    "c024b24eb08b08993778602e1937015b2adc251e2249c29c1cf4bfcc9aba9259": {
+      "title": "Reign of Talon S5: Drives",
+      "keys": [
+        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038"
+      ],
+      "titles": [
+        "reign of talon s5 drives"
+      ],
+      "campaign_ids": [],
+      "start": "December 3, 2026",
+      "end": "December 8, 2026",
+      "recorded_at": "2026-12-04T03:22:02+00:00",
       "status": "sent"
     }
   },
