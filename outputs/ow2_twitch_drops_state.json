@@ -1,67 +1,91 @@
 {
-  "updated_at": "2026-12-05T14:33:07+00:00",
+  "updated_at": "2026-12-05T18:27:52+00:00",
   "items": {
-    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|affd082baf96": {
-      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|affd082baf96",
-      "source": "TwitchDrops.app",
-      "title": "World Finals Day 4",
-      "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "World Finals Day 4 Ending Today Link Account ↗ Blizzard · Dec 5 – Dec 6 ⏱ Channels: Skiesti, Cooruja, sooshi, DamS_OW, tr33_ow + 87 more, ashtrology, custa, Hydron, hadi_ow, TipsyKitty, Rakattack, Purpzuki, FroggerOW, teetawatv3, ow_esports, ow_uruca, Apply, Nitrao, JWantedL, 쪼물락낙지, Flats, ta1yo_tv, MixedFreight, ChristalRaine, ZBRA, Tommathan, Aspen, FefeGG, LhCloudy27, CR_rion, Fareeha, chosen_ow, Frankiep423, Kayeosee, hiimsky, StelliosOW, ProfoundRice, Zaroide, Bullskunk, August, CLEAR__OW, Peurle_ow, gamelifeow, durpee82, tycho_ow2, BlackSwordz, Emongg, cowfee, Toniki, CommanderX, AngrodTralari, HammerKick, gappo3, Virtuspro, Txao, dafran, Unter, Sesuko, KarQ, owBRAIN, POGstream, Kajor_, almost_poe, Noserino, mL7support, Warn, KssarPlayz, putterow, kinapoppo, supertf, PlayOverwatch, bunnimoni, hoshimi0000, conormcleod17, beaver, BroYouWack, TwisMinds, modchi23, メルトンめるとん, ويلي, Deku, Somnus, pge4, pirate_ow_, DisguisedToast, OW_ESPORTS_JP, PlayOfTheJames, 天羽衣_ななしいんく, Questron, DanielFenner, Ocie_Casts, MasterIanGamer Celebrate day 4 of the OWCS World Finals with special viewer rewards! Watch 30 minutes to get 200 Cheer, 1 hour to get the OWCS World Finals Guangzhou 2026 Sunset Icon, 1 1/2 hours to get 100 Competitive Points, 2 hours to get the OWCS Home Shion Skin, 2 1/2 hours to get the OWCS Away Shion Skin, 3 hours to get an Esports Loot Box, 3 1/2 hours to get the Bao Zai Fan Spray, 4 hours to get an Esports Loot Box, 4 1/2 hours to get the OWCS World Finals Guangzhou 2026 Sunset Name Card, and 5 hours to get an Esports Loot Box.",
-      "fingerprint": "55ebacf00c9617d95b931a39ae78867bea7668ec6998b975f3bd375d46b2471e",
+    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|03918ba185ff": {
+      "key": "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|03918ba185ff",
+      "source": "Overwatch Esports Rewards 页面",
+      "title": "2026 OWCS World Finals Day 5 Rewards (12/6)",
+      "url": "https://esports.overwatch.com/en-us/rewards",
+      "summary": "2026 OWCS World Finals Day 5 Rewards (12/6) Tune in to day 5 of the Overwatch Champions Series World Finals to earn the following Rewards: 200 Cheer Watch 15 Mins OWCS World Finals Guangzhou 2026 Night Icon Watch 30 Mins 100 Competitive Points Watch 45 Mins Esports Loot Box Watch 1 Hour Guangzhou Lights 2026 Spray Watch 1.5 Hours OWCS Home Junker Queen Skin Watch 1.5 Hours OWCS Away Junker Queen Skin Watch 1.5 Hours Esports Loot Box Watch 2 Hours OWCS World Finals Guangzhou 2026 Spray Watch 2.5 Hours OWCS Home Shion Spray Watch 2.5 Hours OWCS Away Shion Spray Watch 2.5 Hours Esports Loot Box Watch 3 Hours OWCS Home D.mon Skin Watch 3.5 Hours OWCS Away D.mon Skin Watch 3.5 Hours OWCS World Finals Guangzhou 2026 Night Name Card Watch 3.5 Hours Esports Loot Box Watch 4 Hours",
+      "fingerprint": "e76b957de6b76ba98c83aee9448d9b95cdd5e8671821b9ce9997462d85580623",
       "official": true,
-      "detected_at": "2026-12-05T14:33:06+00:00",
-      "start": "December 5, 2026",
-      "end": "December 5, 2026",
-      "remaining": "12h 56m",
+      "detected_at": "2026-12-05T18:27:40+00:00",
+      "start": "December 6, 2026",
+      "end": "December 6, 2026",
+      "remaining": "",
       "rewards": [
         "200 Cheer",
-        "OWCS World Finals Guangzhou 2026 Sunset Icon",
+        "OWCS World Finals Guangzhou 2026 Night Icon",
         "100 Competitive Points",
-        "OWCS Home Shion Skin",
-        "OWCS Away Shion Skin",
         "Esports Loot Box",
-        "Bao Zai Fan Spray",
+        "Guangzhou Lights 2026 Spray",
+        "OWCS Home Junker Queen Skin",
+        "OWCS Away Junker Queen Skin",
         "Esports Loot Box",
-        "OWCS World Finals Guangzhou 2026 Sunset Name Card",
+        "OWCS World Finals Guangzhou 2026 Spray",
+        "OWCS Home Shion Spray",
+        "OWCS Away Shion Spray",
+        "Esports Loot Box",
+        "OWCS Home D.mon Skin",
+        "OWCS Away D.mon Skin",
+        "OWCS World Finals Guangzhou 2026 Night Name Card",
         "Esports Loot Box"
       ],
       "source_refs": [
-        [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ],
         [
           "Overwatch Esports Rewards 页面",
           "https://esports.overwatch.com/en-us/rewards"
         ]
       ],
       "campaign_keys": [
-        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|affd082baf96",
-        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|18f10ed91fa7"
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|03918ba185ff"
       ],
       "campaign_titles": [
-        "2026 OWCS World Finals Day 4 Rewards (12/5)",
-        "World Finals Day 4"
+        "2026 OWCS World Finals Day 5 Rewards (12/6)"
       ],
       "reward_details": [
         [
           "200 Cheer",
+          15
+        ],
+        [
+          "OWCS World Finals Guangzhou 2026 Night Icon",
           30
         ],
         [
-          "OWCS World Finals Guangzhou 2026 Sunset Icon",
+          "100 Competitive Points",
+          45
+        ],
+        [
+          "Esports Loot Box",
           60
         ],
         [
-          "100 Competitive Points",
+          "Guangzhou Lights 2026 Spray",
           90
         ],
         [
-          "OWCS Home Shion Skin",
+          "OWCS Home Junker Queen Skin",
+          90
+        ],
+        [
+          "OWCS Away Junker Queen Skin",
+          90
+        ],
+        [
+          "Esports Loot Box",
           120
         ],
         [
-          "OWCS Away Shion Skin",
+          "OWCS World Finals Guangzhou 2026 Spray",
+          150
+        ],
+        [
+          "OWCS Home Shion Spray",
+          150
+        ],
+        [
+          "OWCS Away Shion Spray",
           150
         ],
         [
@@ -69,23 +93,23 @@
           180
         ],
         [
-          "Bao Zai Fan Spray",
+          "OWCS Home D.mon Skin",
+          210
+        ],
+        [
+          "OWCS Away D.mon Skin",
+          210
+        ],
+        [
+          "OWCS World Finals Guangzhou 2026 Night Name Card",
           210
         ],
         [
           "Esports Loot Box",
           240
-        ],
-        [
-          "OWCS World Finals Guangzhou 2026 Sunset Name Card",
-          270
-        ],
-        [
-          "Esports Loot Box",
-          300
         ]
       ],
-      "verification": "incomplete-rewards"
+      "verification": "official-only"
     },
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038",
@@ -93,12 +117,12 @@
       "title": "Reign of Talon S5: Drives",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
       "summary": "Reign of Talon S5: Drives Link Account ↗ Blizzard · Dec 3 – Dec 8 ⏱ Channels: All Channels Close out the end of the Reign of Talon strong with competitive drives! Watch your favorite streamers earn their Drives and earn up to 500 competitive points.",
-      "fingerprint": "476ee8a7f0a99a36a9b6c0029b19ab2409c51b3a7e29a47cfda627339b6c28c0",
+      "fingerprint": "c20a3acd619eb1ff3b35f25e90710a6e5564627524b6e59fb7d5932cd316079a",
       "official": false,
-      "detected_at": "2026-12-05T14:33:06+00:00",
+      "detected_at": "2026-12-05T18:27:39+00:00",
       "start": "December 3, 2026",
       "end": "December 8, 2026",
-      "remaining": "2d 17h 25m",
+      "remaining": "2d 13h 31m",
       "rewards": [
         "100 Comp Points"
       ],
@@ -267,15 +291,23 @@
       "end": "December 5, 2026",
       "recorded_at": "2026-12-04T19:25:24+00:00",
       "status": "sent"
+    },
+    "90928a12a32072c990de90bd48bb65d9dad8c4d15093ba4ff5aedb94a58c33ca": {
+      "title": "2026 OWCS World Finals Day 5 Rewards (12/6)",
+      "keys": [
+        "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|03918ba185ff"
+      ],
+      "titles": [
+        "owcs world finals day 5"
+      ],
+      "campaign_ids": [],
+      "start": "December 6, 2026",
+      "end": "December 6, 2026",
+      "recorded_at": "2026-12-05T18:27:52+00:00",
+      "status": "sent"
     }
   },
   "notification_policy": "once-per-event-v1",
-  "held_events": {
-    "Overwatch Esports Rewards 页面|https://esports.overwatch.com/en-us/rewards|affd082baf96": {
-      "title": "World Finals Day 4",
-      "first_seen": "2026-12-05T04:31:57+00:00",
-      "verification": "incomplete-rewards"
-    }
-  },
+  "held_events": {},
   "source_failures": {}
 }
