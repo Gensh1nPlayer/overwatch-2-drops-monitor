@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-07T02:27:38+00:00",
+  "updated_at": "2026-12-07T09:03:09+00:00",
   "items": {
     "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038": {
       "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038",
       "source": "TwitchDrops.app",
       "title": "Reign of Talon S5: Drives",
       "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Reign of Talon S5: Drives Link Account ↗ Blizzard · Dec 3 – Dec 8 ⏱ Channels: All Channels Close out the end of the Reign of Talon strong with competitive drives! Watch your favorite streamers earn their Drives and earn up to 500 competitive points.",
-      "fingerprint": "2c388251d1dcaa337f63e7e5e44e68d371f5235d751e1e9357772560dec90ea8",
+      "summary": "Reign of Talon S5: Drives Ending Today Link Account ↗ Blizzard · Dec 3 – Dec 8 ⏱ Channels: All Channels Close out the end of the Reign of Talon strong with competitive drives! Watch your favorite streamers earn their Drives and earn up to 500 competitive points.",
+      "fingerprint": "8ac881dccf38039a9c3137d2775d5676fd8dd4a5751d7c36a61ebd7fd6b36d07",
       "official": false,
-      "detected_at": "2026-12-07T02:27:37+00:00",
+      "detected_at": "2026-12-07T09:03:08+00:00",
       "start": "December 3, 2026",
       "end": "December 8, 2026",
-      "remaining": "1d 5h 31m",
+      "remaining": "22h 55m",
       "rewards": [
         "100 Comp Points"
       ],
