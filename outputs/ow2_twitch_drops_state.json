@@ -1,42 +1,6 @@
 {
-  "updated_at": "2026-12-08T04:16:40+00:00",
-  "items": {
-    "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038": {
-      "key": "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038",
-      "source": "TwitchDrops.app",
-      "title": "Reign of Talon S5: Drives",
-      "url": "https://www.twitch.tv/directory/category/overwatch-2",
-      "summary": "Reign of Talon S5: Drives Ending Today Link Account ↗ Blizzard · Dec 3 – Dec 8 ⏱ Channels: All Channels Close out the end of the Reign of Talon strong with competitive drives! Watch your favorite streamers earn their Drives and earn up to 500 competitive points.",
-      "fingerprint": "51dbd38e98616667687b9b0245d328266baa757a5799e35890258da56b3c39b8",
-      "official": false,
-      "detected_at": "2026-12-08T04:16:39+00:00",
-      "start": "December 3, 2026",
-      "end": "December 8, 2026",
-      "remaining": "3h 42m",
-      "rewards": [
-        "100 Comp Points"
-      ],
-      "source_refs": [
-        [
-          "TwitchDrops.app",
-          "https://twitchdrops.app/game/overwatch-2"
-        ]
-      ],
-      "campaign_keys": [
-        "TwitchDrops.app|https://www.twitch.tv/directory/category/overwatch-2|62b4523e0038"
-      ],
-      "campaign_titles": [
-        "Reign of Talon S5: Drives"
-      ],
-      "reward_details": [
-        [
-          "100 Comp Points",
-          120
-        ]
-      ],
-      "verification": "twitch-only"
-    }
-  },
+  "updated_at": "2026-12-08T11:20:50+00:00",
+  "items": {},
   "notified_events": {
     "88ba9ce724b64cd0d3e52d35ac412628ad862c81290526849697e3d79803a11a": {
       "title": "OWCS Stage 3 Season",
